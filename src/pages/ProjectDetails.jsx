@@ -1,6 +1,6 @@
 import React from 'react';
-import { useParams, Link } from 'react-router-dom';
-import { ArrowLeft, Github, ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
+import { useParams, Link, useNavigate } from 'react-router-dom';
+import { ArrowLeft, Github, ChevronLeft, ChevronRight, ExternalLink, Layers, Monitor, Terminal } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { translations } from '../context/translations';
 
@@ -521,11 +521,13 @@ const images = {
 
 const ProjectDetails = () => {
     const { id } = useParams();
-    const { language } = useLanguage();
+    const navigate = useNavigate();
+    const { language, toggleLanguage } = useLanguage();
     const t = translations[language].projectDetails;
     const project = projectsData[language][id];
     
     const [currentImageIndex, setCurrentImageIndex] = React.useState(0);
+    const [activeTab, setActiveTab] = React.useState('preview');
 
     const projectImages = {
         '6': [
@@ -592,81 +594,149 @@ const ProjectDetails = () => {
     };
 
     return (
-        <div className="project-details">
-            <div className="container">
-                <Link to="/" className="back-link">
-                    <ArrowLeft size={20} /> {t.back}
-                </Link>
-
-                <header className="project-header">
-                    <span className="work-category">{project.category}</span>
-                    <h1 className="project-title">{project.title}</h1>
-                </header>
-
-                <div className="project-main-image carousel-container">
-                    <img src={currentImages[currentImageIndex]} alt={project.title} />
-                    
-                    {currentImages.length > 1 && (
-                        <>
-                            <button className="carousel-btn prev" onClick={prevImage}>
-                                <ChevronLeft size={24} />
+        <section className="tech-hero" style={{ minHeight: '100vh', padding: '1.5rem 1rem', display: 'flex', justifyContent: 'center', alignItems: 'flex-start' }}>
+            <div className="terminal-fullscreen-window fade-in" style={{ position: 'relative', width: '100%', maxWidth: '1120px', margin: '0 auto' }}>
+                <div className="terminal-titlebar">
+                    <div className="terminal-dots">
+                        <span className="dot red" onClick={() => navigate('/')} style={{ cursor: 'pointer' }} title={t.back}></span>
+                        <span className="dot yellow"></span>
+                        <span className="dot green"></span>
+                    </div>
+                    <span className="terminal-title-text">
+                        bash - vini@cloud-ops: ~/projects/project-{id} (prod)
+                    </span>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <div className="terminal-lang-switch-group" role="group" aria-label="Idioma / Language">
+                            <button
+                                type="button"
+                                onClick={() => language !== 'pt' && toggleLanguage()}
+                                className={`terminal-lang-pill ${language === 'pt' ? 'active' : ''}`}
+                            >
+                                🇧🇷 PT
                             </button>
-                            <button className="carousel-btn next" onClick={nextImage}>
-                                <ChevronRight size={24} />
+                            <button
+                                type="button"
+                                onClick={() => language !== 'en' && toggleLanguage()}
+                                className={`terminal-lang-pill ${language === 'en' ? 'active' : ''}`}
+                            >
+                                🇺🇸 EN
                             </button>
-                            <div className="carousel-dots">
-                                {currentImages.map((_, idx) => (
-                                    <span 
-                                        key={idx} 
-                                        className={`dot ${idx === currentImageIndex ? 'active' : ''}`}
-                                        onClick={() => setCurrentImageIndex(idx)}
-                                    />
-                                ))}
-                            </div>
-                        </>
-                    )}
+                        </div>
+                        <Link to="/" className="terminal-close-action" title={t.back}>
+                            <ArrowLeft size={16} />
+                        </Link>
+                    </div>
                 </div>
 
-                <div className="project-info-grid">
-                    <div className="project-description">
-                        <h3>{t.overview}</h3>
-                        <p style={{ whiteSpace: 'pre-line' }}>{project.desc}</p>
+                <div className="terminal-console-content">
+                    <div className="terminal-cli-prompt">
+                        <span className="prompt-green">vini@cloud-ops</span>:<span className="prompt-blue">~/projects</span>$ <span className="prompt-white">./inspect-project.sh --id={id}</span>
+                    </div>
+
+                    <div className="terminal-project-header-box">
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                            <span className="terminal-status-badge">
+                                <span className="pulse-green"></span> PRODUCTION ONLINE
+                            </span>
+                            <span className="terminal-spec-badge">{project.category}</span>
+                            <span className="terminal-spec-badge">{project.year} · {project.client}</span>
+                        </div>
+                        <h1 className="terminal-project-heading" style={{ marginTop: '0.5rem' }}>{project.title}</h1>
+                    </div>
+
+                    <div className="terminal-page-tabs">
+                        <button
+                            type="button"
+                            className={`terminal-page-tab ${activeTab === 'preview' ? 'active' : ''}`}
+                            onClick={() => setActiveTab('preview')}
+                        >
+                            <Monitor size={13} style={{ display: 'inline', verticalAlign: '-2px', marginRight: '5px' }} />
+                            {language === 'pt' ? '1. Prints & Preview' : '1. Live Screenshots'}
+                        </button>
+                        <button
+                            type="button"
+                            className={`terminal-page-tab ${activeTab === 'specs' ? 'active' : ''}`}
+                            onClick={() => setActiveTab('specs')}
+                        >
+                            <Layers size={13} style={{ display: 'inline', verticalAlign: '-2px', marginRight: '5px' }} />
+                            {language === 'pt' ? '2. Arquitetura & Stack' : '2. Architecture & Stack'}
+                        </button>
+                    </div>
+
+                    {activeTab === 'preview' && (
+                        <div className="terminal-monitor-box">
+                            <div className="terminal-monitor-top">
+                                <span className="terminal-monitor-screen-title">
+                                    🖥️ display_buffer_{currentImageIndex}: {project.title}
+                                </span>
+                                {currentImages.length > 1 && (
+                                    <div className="terminal-monitor-nav">
+                                        <button type="button" onClick={prevImage} className="monitor-nav-btn">
+                                            <ChevronLeft size={15} /> {language === 'pt' ? 'Anterior' : 'Prev'}
+                                        </button>
+                                        <span className="monitor-counter">
+                                            {currentImageIndex + 1} / {currentImages.length}
+                                        </span>
+                                        <button type="button" onClick={nextImage} className="monitor-nav-btn">
+                                            {language === 'pt' ? 'Próxima' : 'Next'} <ChevronRight size={15} />
+                                        </button>
+                                    </div>
+                                )}
+                            </div>
+                            <div className="terminal-screen-frame">
+                                <img
+                                    src={currentImages[currentImageIndex]}
+                                    alt={project.title}
+                                    className="terminal-screen-img"
+                                />
+                            </div>
+                        </div>
+                    )}
+
+                    <div className="terminal-slide-box" style={{ marginTop: '1rem' }}>
+                        <div className="terminal-slide-header">
+                            <span className="terminal-slide-badge">
+                                <Terminal size={12} style={{ display: 'inline', verticalAlign: '-2px', marginRight: '4px' }} />
+                                {t.overview}
+                            </span>
+                            <span style={{ fontSize: '0.75rem', color: '#9ca3af' }}>
+                                {project.client} · {project.year}
+                            </span>
+                        </div>
+
+                        <p className="terminal-slide-caption" style={{ whiteSpace: 'pre-line', lineHeight: '1.65', color: '#e2e8f0' }}>
+                            {project.desc}
+                        </p>
 
                         {project.stack && (
-                            <div className="project-stack">
+                            <div className="flagship-stack" style={{ marginTop: '1rem' }}>
                                 {project.stack.map((tech, index) => (
-                                    <span key={index} className="stack-tag">{tech}</span>
+                                    <span key={index} className="stack-pill">{tech}</span>
                                 ))}
                             </div>
                         )}
-
-                        <div className="project-links" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', marginTop: '2rem' }}>
-                            {project.link && (
-                                <a href={project.link} target="_blank" rel="noopener noreferrer" className="project-link-btn">
-                                    <Github size={18} /> {t.viewGithub}
-                                </a>
-                            )}
-                            
-                            {project.liveLink && (
-                                <a href={project.liveLink} target="_blank" rel="noopener noreferrer" className="project-link-btn">
-                                    <ExternalLink size={18} /> {t.viewLive}
-                                </a>
-                            )}
-                        </div>
                     </div>
-                    <div className="project-meta">
-                        <div className="meta-item">
-                            <h4>{t.year}</h4>
-                            <span>{project.year}</span>
-                        </div>
-                        <div className="meta-item">
-                            <h4>{t.client}</h4>
-                            <span>{project.client}</span>
-                        </div>
+                </div>
+
+                <div className="terminal-bottom-bar">
+                    <Link to="/" className="terminal-btn-sm secondary">
+                        <ArrowLeft size={14} /> {t.back}
+                    </Link>
+                    <div className="terminal-bottom-actions-group">
+                        {project.link && (
+                            <a href={project.link} target="_blank" rel="noopener noreferrer" className="terminal-btn-sm secondary">
+                                <Github size={14} /> {t.viewGithub}
+                            </a>
+                        )}
+                        {project.liveLink && (
+                            <a href={project.liveLink} target="_blank" rel="noopener noreferrer" className="terminal-btn-sm primary">
+                                <ExternalLink size={14} /> {t.viewLive} ➔
+                            </a>
+                        )}
                     </div>
                 </div>
             </div>
-        </div>
+        </section>
     );
 };
 
