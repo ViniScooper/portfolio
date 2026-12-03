@@ -36,6 +36,15 @@ const otherProjects = [
         stack: ["Node.js", "Express", "Docker", "Oracle ATP", "ORDS REST", "Cloudflare Tunnels"]
     },
     {
+        id: 13,
+        title: "Furdunço Café & Cultura — Cardápio Digital & Delivery",
+        category: "FULL STACK / MYSQL / DOCKER",
+        image: "/furdunco_logo.jpg",
+        descPt: "Plataforma completa de cardápio digital, pedidos delivery e gestão administrativa com API Node.js em Docker, banco relacional MySQL e monitoramento integrado ao CloudOps Hub.",
+        descEn: "Full-stack digital menu, delivery ordering, and admin management platform with Dockerized Node.js API, MySQL relational database, and CloudOps Hub observability.",
+        stack: ["React", "Vite", "Node.js", "MySQL", "Docker", "Cloudflare Tunnels"]
+    },
+    {
         id: 12,
         title: "Boteco do Severino — PDV & Gestão",
         category: "FULL STACK / MYSQL / DOCKER",
@@ -76,7 +85,7 @@ const otherProjects = [
 const Works = () => {
     const { language } = useLanguage();
     const t = translations[language].works;
-    const [showMore, setShowMore] = useState(false);
+    const [showMore, setShowMore] = useState(true);
 
     return (
         <section id="works" className="works-section">

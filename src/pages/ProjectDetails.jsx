@@ -235,6 +235,22 @@ Para garantir alta disponibilidade e um fluxo de CI/CD moderno, a arquitetura fo
             client: "Comércio / Gastronomia",
             stack: ["Node.js", "Express", "MySQL 8.0", "Docker", "Oracle Cloud (OCI)", "Cloudflare Tunnels", "Bash Automation"]
         },
+        13: {
+            title: "Furdunço Café & Cultura — Cardápio Digital & Delivery",
+            category: "FULL STACK / MYSQL / DOCKER",
+            desc: `Aplicação web em produção para cafeteria e espaço cultural, integrando cardápio digital interativo, gestão de delivery, catálogo por categorias e painel administrativo.
+
+☕ FUNCIONALIDADES PRINCIPAIS:
+• Cardápio Digital & Delivery: Navegação por categorias, selos de destaque, carrinho de pedidos e fluxo completo de atendimento.
+• Painel Administrativo & Seeds: Scripts automatizados de migração de banco, carga de catálogo real e testes de caminho feliz (QA).
+
+🚀 INFRAESTRUTURA & OBSERVABILIDADE:
+• Container Docker Dedicado (furdunco_backend): API Node.js isolada na VM Oracle Cloud (OCI) rodando na porta 3004 com persistência relacional em MySQL.
+• Integração CloudOps Hub: Monitoramento contínuo de saúde, rotação de segredos criptografados (.enc) e rotinas de backup.`,
+            year: "2026",
+            client: "Furdunço Café & Cultura",
+            stack: ["React", "Vite", "Node.js", "MySQL", "Docker", "Oracle Cloud (OCI)", "Cloudflare Tunnels"]
+        },
     },
     en: {
         1: {
@@ -466,6 +482,22 @@ To ensure high availability and modern CI/CD flow, the architecture uses Decoupl
             client: "Retail / Gastronomy",
             stack: ["Node.js", "Express", "MySQL 8.0", "Docker", "Oracle Cloud (OCI)", "Cloudflare Tunnels", "Bash Automation"]
         },
+        13: {
+            title: "Furdunço Café & Cultura — Digital Menu & Delivery",
+            category: "FULL STACK / MYSQL / DOCKER",
+            desc: `Production web platform for a café and cultural space featuring an interactive digital menu, delivery ordering workflow, categorized catalog, and admin backoffice.
+
+☕ KEY FEATURES:
+• Digital Menu & Delivery: Category browsing, product badges, order cart, and end-to-end delivery management.
+• Database Migrations & QA: Automated SQL/Node.js schema migrations, real-catalog seeders, and happy-path QA test scripts.
+
+🚀 INFRASTRUCTURE & OBSERVABILITY:
+• Dedicated Docker Container (furdunco_backend): Isolated Node.js API on Oracle Cloud (OCI) with MySQL relational persistence.
+• CloudOps Hub Integration: Continuous health monitoring, encrypted secrets management, and automated backup routines.`,
+            year: "2026",
+            client: "Furdunço Café & Cultura",
+            stack: ["React", "Vite", "Node.js", "MySQL", "Docker", "Oracle Cloud (OCI)", "Cloudflare Tunnels"]
+        },
     }
 };
 
@@ -477,7 +509,8 @@ const images = {
     "9": "/job_tracker1.png",
     "10": "/Gemini_Generated_Image_m3mlltm3mlltm3ml.png",
     "11": "/monitor_relatorios.png",
-    "12": "/pdv.png"
+    "12": "/pdv.png",
+    "13": "/furdunco_logo.jpg"
 };
 
 const ProjectDetails = () => {
