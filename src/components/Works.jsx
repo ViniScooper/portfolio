@@ -30,7 +30,7 @@ const otherProjects = [
         id: 11,
         title: "FinControl — Gestão Financeira Cloud",
         category: "FINTECH / ORACLE ATP / DOCKER",
-        image: "/monitor_relatorios.png",
+        image: "/projects/fincontrol_live.png",
         descPt: "Controle financeiro corporativo desacoplado com API Node.js conteinerizada em Docker e banco transacional Oracle ATP via ORDS REST.",
         descEn: "Decoupled financial management system with Dockerized Node.js API and Oracle Autonomous Database (ATP) persistence via ORDS REST.",
         stack: ["Node.js", "Express", "Docker", "Oracle ATP", "ORDS REST", "Cloudflare Tunnels"]
@@ -39,7 +39,7 @@ const otherProjects = [
         id: 13,
         title: "Furdunço Café & Cultura — Cardápio Digital & Delivery",
         category: "FULL STACK / MYSQL / DOCKER",
-        image: "/furdunco_logo.jpg",
+        image: "/projects/furdunco_live.png",
         descPt: "Plataforma completa de cardápio digital, pedidos delivery e gestão administrativa com API Node.js em Docker, banco relacional MySQL e monitoramento integrado ao CloudOps Hub.",
         descEn: "Full-stack digital menu, delivery ordering, and admin management platform with Dockerized Node.js API, MySQL relational database, and CloudOps Hub observability.",
         stack: ["React", "Vite", "Node.js", "MySQL", "Docker", "Cloudflare Tunnels"]
@@ -48,7 +48,7 @@ const otherProjects = [
         id: 12,
         title: "Boteco do Severino — PDV & Gestão",
         category: "FULL STACK / MYSQL / DOCKER",
-        image: "/pdv.png",
+        image: "/projects/boteco_live.png",
         descPt: "Sistema comercial e PDV ágil para setor gastronômico com MySQL dedicado em Docker e pipeline de backup automatizado .sql.gz no CloudOps Hub.",
         descEn: "Commercial POS and inventory management system with dedicated MySQL in Docker and automated .sql.gz snapshot pipelines in CloudOps Hub.",
         stack: ["Node.js", "Express", "MySQL 8.0", "Docker", "Cloudflare Tunnels", "Bash"]

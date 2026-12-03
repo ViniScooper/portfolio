@@ -1136,10 +1136,10 @@ const TechHero = () => {
                             </div>
                             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '0.75rem' }}>
                                 {[
-                                    { id: 13, name: 'Furdunço Café & Cultura', tag: 'React · Node.js · MySQL · Docker' },
-                                    { id: 12, name: 'Boteco do Severino (PDV)', tag: 'Node.js · MySQL 8 · Docker · Backup' },
-                                    { id: 11, name: 'FinControl Cloud', tag: 'Node.js · Oracle ATP · ORDS REST' },
-                                    { id: 6, name: 'ByteDataEngine Lakehouse', tag: 'Python · FastAPI · OCI · SQL' }
+                                    { id: 13, name: 'Furdunço Café & Cultura', tag: 'React · Node.js · MySQL · Docker', img: '/projects/furdunco_live.png' },
+                                    { id: 12, name: 'Boteco do Severino (PDV)', tag: 'Node.js · MySQL 8 · Docker · Backup', img: '/projects/boteco_live.png' },
+                                    { id: 11, name: 'FinControl Cloud', tag: 'Node.js · Oracle ATP · ORDS REST', img: '/projects/fincontrol_live.png' },
+                                    { id: 6, name: 'ByteDataEngine Lakehouse', tag: 'Python · FastAPI · OCI · SQL', img: '/bytedata_dashboard.png' }
                                 ].map((proj) => (
                                     <Link
                                         key={proj.id}
@@ -1147,15 +1147,27 @@ const TechHero = () => {
                                         style={{
                                             display: 'flex',
                                             flexDirection: 'column',
-                                            gap: '4px',
-                                            padding: '0.75rem 0.9rem',
+                                            gap: '6px',
+                                            padding: '0.65rem',
                                             borderRadius: '8px',
                                             background: 'rgba(15, 23, 42, 0.75)',
                                             border: '1px solid rgba(32, 214, 199, 0.25)',
                                             textDecoration: 'none',
-                                            color: '#f8fafc'
+                                            color: '#f8fafc',
+                                            overflow: 'hidden'
                                         }}
                                     >
+                                        <img
+                                            src={proj.img}
+                                            alt={proj.name}
+                                            style={{
+                                                width: '100%',
+                                                height: '110px',
+                                                objectFit: 'cover',
+                                                borderRadius: '6px',
+                                                border: '1px solid rgba(255,255,255,0.08)'
+                                            }}
+                                        />
                                         <span style={{ fontSize: '0.88rem', fontWeight: 600, color: '#20d6c7' }}>
                                             {proj.name} ➔
                                         </span>

@@ -508,9 +508,9 @@ const images = {
     "8": "/ETE4444.png",
     "9": "/job_tracker1.png",
     "10": "/Gemini_Generated_Image_m3mlltm3mlltm3ml.png",
-    "11": "/monitor_relatorios.png",
-    "12": "/pdv.png",
-    "13": "/furdunco_logo.jpg"
+    "11": "/projects/fincontrol_live.png",
+    "12": "/projects/boteco_live.png",
+    "13": "/projects/furdunco_live.png"
 };
 
 const ProjectDetails = () => {
@@ -559,12 +559,17 @@ const ProjectDetails = () => {
             "/bytedata_dashboard.png"
         ],
         '11': [
-            "/monitor_relatorios.png",
-            "/bytedata_dashboard.png"
+            "/projects/fincontrol_live.png",
+            "/monitor_relatorios.png"
         ],
         '12': [
+            "/projects/boteco_live.png",
             "/pdv.png",
             "/BYTE_PDV.png"
+        ],
+        '13': [
+            "/projects/furdunco_live.png",
+            "/furdunco_logo.jpg"
         ]
     };
 
