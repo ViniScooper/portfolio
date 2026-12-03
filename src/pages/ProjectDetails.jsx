@@ -216,7 +216,8 @@ Para garantir alta disponibilidade e um fluxo de CI/CD moderno, a arquitetura fo
 • Segurança de Borda: Roteamento criptografado via Cloudflare Tunnel dispensando portas abertas no firewall da nuvem.`,
             year: "2026",
             client: "Projeto Fintech",
-            stack: ["Node.js", "Express", "Docker", "Oracle Autonomous Database", "ORDS REST", "Oracle Cloud (OCI)", "Cloudflare Tunnels"]
+            stack: ["Node.js", "Express", "Docker", "Oracle Autonomous Database", "ORDS REST", "Oracle Cloud (OCI)", "Cloudflare Tunnels"],
+            liveLink: "https://controle-financeiro-mauve-two.vercel.app/"
         },
         12: {
             title: "Boteco do Severino — PDV & Gestão Comercial",
@@ -233,7 +234,8 @@ Para garantir alta disponibilidade e um fluxo de CI/CD moderno, a arquitetura fo
 • Tráfego de Borda Seguro: Exposição pública via Cloudflare Tunnel garantindo alta velocidade e segurança HTTPS.`,
             year: "2026",
             client: "Comércio / Gastronomia",
-            stack: ["Node.js", "Express", "MySQL 8.0", "Docker", "Oracle Cloud (OCI)", "Cloudflare Tunnels", "Bash Automation"]
+            stack: ["Node.js", "Express", "MySQL 8.0", "Docker", "Oracle Cloud (OCI)", "Cloudflare Tunnels", "Bash Automation"],
+            liveLink: "https://cardapiodigital-gamma.vercel.app/"
         },
         13: {
             title: "Furdunço Café & Cultura — Cardápio Digital & Delivery",
@@ -249,7 +251,8 @@ Para garantir alta disponibilidade e um fluxo de CI/CD moderno, a arquitetura fo
 • Integração CloudOps Hub: Monitoramento contínuo de saúde, rotação de segredos criptografados (.enc) e rotinas de backup.`,
             year: "2026",
             client: "Furdunço Café & Cultura",
-            stack: ["React", "Vite", "Node.js", "MySQL", "Docker", "Oracle Cloud (OCI)", "Cloudflare Tunnels"]
+            stack: ["React", "Vite", "Node.js", "MySQL", "Docker", "Oracle Cloud (OCI)", "Cloudflare Tunnels"],
+            liveLink: "https://furdunco-cafe-cultura.vercel.app/"
         },
     },
     en: {
@@ -463,7 +466,8 @@ To ensure high availability and modern CI/CD flow, the architecture uses Decoupl
 • Edge Security: Encrypted routing via Cloudflare Tunnel without public ingress ports.`,
             year: "2026",
             client: "Fintech Project",
-            stack: ["Node.js", "Express", "Docker", "Oracle Autonomous Database", "ORDS REST", "Oracle Cloud (OCI)", "Cloudflare Tunnels"]
+            stack: ["Node.js", "Express", "Docker", "Oracle Autonomous Database", "ORDS REST", "Oracle Cloud (OCI)", "Cloudflare Tunnels"],
+            liveLink: "https://controle-financeiro-mauve-two.vercel.app/"
         },
         12: {
             title: "Boteco do Severino — POS & Commercial Management",
@@ -480,7 +484,8 @@ To ensure high availability and modern CI/CD flow, the architecture uses Decoupl
 • Secure Edge Traffic: Cloudflare Tunnel edge routing providing HTTPS without requiring expensive static public IPs.`,
             year: "2026",
             client: "Retail / Gastronomy",
-            stack: ["Node.js", "Express", "MySQL 8.0", "Docker", "Oracle Cloud (OCI)", "Cloudflare Tunnels", "Bash Automation"]
+            stack: ["Node.js", "Express", "MySQL 8.0", "Docker", "Oracle Cloud (OCI)", "Cloudflare Tunnels", "Bash Automation"],
+            liveLink: "https://cardapiodigital-gamma.vercel.app/"
         },
         13: {
             title: "Furdunço Café & Cultura — Digital Menu & Delivery",
@@ -496,7 +501,8 @@ To ensure high availability and modern CI/CD flow, the architecture uses Decoupl
 • CloudOps Hub Integration: Continuous health monitoring, encrypted secrets management, and automated backup routines.`,
             year: "2026",
             client: "Furdunço Café & Cultura",
-            stack: ["React", "Vite", "Node.js", "MySQL", "Docker", "Oracle Cloud (OCI)", "Cloudflare Tunnels"]
+            stack: ["React", "Vite", "Node.js", "MySQL", "Docker", "Oracle Cloud (OCI)", "Cloudflare Tunnels"],
+            liveLink: "https://furdunco-cafe-cultura.vercel.app/"
         },
     }
 };
