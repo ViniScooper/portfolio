@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import {
     neofetch, help, whoami, gitLog, kubectlSkills, rmanDemo, expdpDemo,
@@ -746,7 +747,7 @@ const TechHero = () => {
                                         {language === 'pt' ? 'Ver Projetos' : 'View Projects'}
                                     </span>
                                     <span className="action-card-desc">
-                                        {language === 'pt' ? 'CloudOps Hub & Arquitetura' : 'CloudOps Hub & Architecture'}
+                                        {language === 'pt' ? 'CloudOps Hub, Furdunço, Boteco & mais' : 'CloudOps Hub, Furdunço, Boteco & more'}
                                     </span>
                                 </div>
                                 <ArrowRight size={16} className="action-card-arrow" />
@@ -1113,6 +1114,58 @@ const TechHero = () => {
                                 </pre>
                             </div>
                         )}
+
+                        {/* OUTROS PROJETOS EM PRODUÇÃO (Acesso rápido dentro do terminal) */}
+                        <div style={{ marginTop: '1.5rem', paddingTop: '1.25rem', borderTop: '1px solid rgba(255,255,255,0.1)' }}>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '0.85rem' }}>
+                                <span className="terminal-slide-badge">
+                                    {language === 'pt' ? 'OUTROS PROJETOS EM PRODUÇÃO' : 'OTHER PRODUCTION PROJECTS'}
+                                </span>
+                                <button
+                                    type="button"
+                                    className="terminal-btn-sm secondary"
+                                    onClick={() => {
+                                        setView('card');
+                                        setTimeout(() => {
+                                            document.getElementById('works')?.scrollIntoView({ behavior: 'smooth' });
+                                        }, 80);
+                                    }}
+                                >
+                                    <Layers size={14} /> {language === 'pt' ? 'Ver Grade Completa ↓' : 'View Full Grid ↓'}
+                                </button>
+                            </div>
+                            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '0.75rem' }}>
+                                {[
+                                    { id: 13, name: 'Furdunço Café & Cultura', tag: 'React · Node.js · MySQL · Docker' },
+                                    { id: 12, name: 'Boteco do Severino (PDV)', tag: 'Node.js · MySQL 8 · Docker · Backup' },
+                                    { id: 11, name: 'FinControl Cloud', tag: 'Node.js · Oracle ATP · ORDS REST' },
+                                    { id: 6, name: 'ByteDataEngine Lakehouse', tag: 'Python · FastAPI · OCI · SQL' }
+                                ].map((proj) => (
+                                    <Link
+                                        key={proj.id}
+                                        to={`/project/${proj.id}`}
+                                        style={{
+                                            display: 'flex',
+                                            flexDirection: 'column',
+                                            gap: '4px',
+                                            padding: '0.75rem 0.9rem',
+                                            borderRadius: '8px',
+                                            background: 'rgba(15, 23, 42, 0.75)',
+                                            border: '1px solid rgba(32, 214, 199, 0.25)',
+                                            textDecoration: 'none',
+                                            color: '#f8fafc'
+                                        }}
+                                    >
+                                        <span style={{ fontSize: '0.88rem', fontWeight: 600, color: '#20d6c7' }}>
+                                            {proj.name} ➔
+                                        </span>
+                                        <span style={{ fontSize: '0.74rem', color: '#94a3b8' }}>
+                                            {proj.tag}
+                                        </span>
+                                    </Link>
+                                ))}
+                            </div>
+                        </div>
                     </div>
 
                     {/* Barra de Ações Compacta do Terminal */}
