@@ -32,7 +32,8 @@ import {
   Layers, 
   Send,
   Copy,
-  Check 
+  Check,
+  Settings 
 } from 'lucide-react';
 
 const cloudHubSlides = [
@@ -517,24 +518,44 @@ const TechHero = () => {
                         </div>
                         <span className="terminal-title-text">vini@cloud-ops: ~ (Recife, PE)</span>
                         
-                        {/* Seletor de Idioma Bilíngue Segmentado */}
-                        <div className="terminal-lang-switch-group" role="group" aria-label="Idioma / Language">
-                            <button 
-                                type="button"
-                                onClick={() => language !== 'pt' && toggleLanguage()} 
-                                className={`terminal-lang-pill ${language === 'pt' ? 'active' : ''}`}
-                                title="Mudar para Português"
+                        {/* Seletor de Idioma Bilíngue Segmentado + Engrenagem Admin */}
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                            <div className="terminal-lang-switch-group" role="group" aria-label="Idioma / Language">
+                                <button 
+                                    type="button"
+                                    onClick={() => language !== 'pt' && toggleLanguage()} 
+                                    className={`terminal-lang-pill ${language === 'pt' ? 'active' : ''}`}
+                                    title="Mudar para Português"
+                                >
+                                    🇧🇷 PT
+                                </button>
+                                <button 
+                                    type="button"
+                                    onClick={() => language !== 'en' && toggleLanguage()} 
+                                    className={`terminal-lang-pill ${language === 'en' ? 'active' : ''}`}
+                                    title="Switch to English"
+                                >
+                                    🇺🇸 EN
+                                </button>
+                            </div>
+                            <Link
+                                to="/admin"
+                                title="Admin — Currículos por Vaga"
+                                style={{
+                                    display: 'inline-flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    width: '26px',
+                                    height: '26px',
+                                    borderRadius: '6px',
+                                    color: '#64748b',
+                                    border: '1px solid rgba(148,163,184,0.2)',
+                                    background: 'rgba(15,23,42,0.5)',
+                                    textDecoration: 'none'
+                                }}
                             >
-                                🇧🇷 PT
-                            </button>
-                            <button 
-                                type="button"
-                                onClick={() => language !== 'en' && toggleLanguage()} 
-                                className={`terminal-lang-pill ${language === 'en' ? 'active' : ''}`}
-                                title="Switch to English"
-                            >
-                                🇺🇸 EN
-                            </button>
+                                <Settings size={13} />
+                            </Link>
                         </div>
                     </div>
 
