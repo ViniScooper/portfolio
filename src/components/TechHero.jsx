@@ -298,7 +298,7 @@ const TechHero = () => {
     // Interactive CLI State
     const [cliInput, setCliInput] = useState('');
     // Log rolável do terminal: [{ cmd, out }]
-    const [cliLog, setCliLog] = useState(() => [{ cmd: 'neofetch', out: neofetch(language) }]);
+    const [cliLog, setCliLog] = useState([]);
     const cliLogRef = useRef(null);
     const [cmdHistory, setCmdHistory] = useState([]);
     const [historyIdx, setHistoryIdx] = useState(-1);
@@ -389,6 +389,11 @@ const TechHero = () => {
         window.addEventListener('keydown', handleKeyDown);
         return () => window.removeEventListener('keydown', handleKeyDown);
     }, [view, showArchitecture, toggleLanguage]);
+
+    // Garante topo limpo e sem salto de scroll ao trocar entre card / sobre / projetos
+    useEffect(() => {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+    }, [view]);
 
     // Métricas exibidas imediatamente com valores oficiais do CV (5+, 50+, 99.98%)
 
@@ -539,141 +544,115 @@ const TechHero = () => {
                         </div>
                     </div>
 
-                    {/* Conteúdo do Card Retangular */}
-                    <div className="terminal-rect-body">
-                        <div className="terminal-rect-top">
-                            <div className="terminal-avatar-headings-group">
-                                <div className="terminal-avatar-box">
-                                    <Terminal size={26} />
-                                </div>
-                                <div className="terminal-rect-headings">
-                                    <h1 className="terminal-user-name">José Vinícius Lourenço</h1>
-                                    <p className="terminal-user-role">
-                                        {language === 'pt' 
-                                            ? 'Database Administrator | Cloud Infrastructure | Oracle, MongoDB & Relational DBs'
-                                            : 'Database Administrator | Cloud Infrastructure | Oracle, MongoDB & Relational DBs'}
-                                    </p>
-                                </div>
-                            </div>
-
-                            {/* Status de Disponibilidade & Região no Topo */}
-                            <div className="terminal-status-row">
+                    {/* Conteúdo Minimalista em Terminal Preto */}
+                    <div className="terminal-rect-body terminal-black-body">
+                        {/* Cabeçalho de Boas-Vindas */}
+                        <div className="terminal-welcome-block">
+                            <div className="terminal-welcome-status">
                                 <span className="pulse-green"></span>
-                                <span>{language === 'pt' ? 'Disponível para trabalho remoto global' : 'Available for global remote work'}</span>
+                                <span>
+                                    {language === 'pt'
+                                        ? 'online · Recife, PE · Remoto Global · 5+ anos · SLA 99.98%'
+                                        : 'online · Recife, BR · Global Remote · 5+ yrs · 99.98% SLA'}
+                                </span>
+                            </div>
+
+                            <p className="terminal-welcome-greeting">
+                                {language === 'pt'
+                                    ? 'Bem-vindo! Me chamo'
+                                    : 'Welcome! My name is'}
+                            </p>
+                            <h1 className="terminal-welcome-name">José Vinícius Lourenço</h1>
+                            <p className="terminal-welcome-role">
+                                Database Administrator <span className="dim">|</span> Cloud Infrastructure <span className="dim">|</span> Oracle, PostgreSQL &amp; Linux SRE
+                            </p>
+                            <p className="terminal-welcome-bio">
+                                {language === 'pt'
+                                    ? 'Especialista em bancos de missão crítica, Disaster Recovery (RMAN), Data Pump (expdp/impdp), tuning e automação em OCI & AWS.'
+                                    : 'Specialist in mission-critical databases, Disaster Recovery (RMAN), Data Pump (expdp/impdp), tuning, and OCI & AWS automation.'}
+                            </p>
+                        </div>
+
+                        {/* Menu Direto: O que você gostaria de conhecer? */}
+                        <div className="terminal-menu-block">
+                            <p className="terminal-menu-prompt">
+                                <span className="prompt-green">&gt;</span>{' '}
+                                {language === 'pt' ? 'O que você gostaria de conhecer?' : 'What would you like to explore?'}
+                            </p>
+
+                            <div className="terminal-menu-grid">
+                                <button
+                                    type="button"
+                                    className="terminal-menu-item"
+                                    onClick={() => setView('terminal_about')}
+                                >
+                                    <span className="menu-idx">[1]</span>
+                                    <span className="menu-info">
+                                        <strong>{language === 'pt' ? 'Sobre Mim & Trajetória' : 'About Me & Career'}</strong>
+                                        <small>{language === 'pt' ? 'Experiência DBA, empresas e métricas' : 'DBA experience, companies & metrics'}</small>
+                                    </span>
+                                    <ArrowRight size={14} className="menu-arrow" />
+                                </button>
+
+                                <button
+                                    type="button"
+                                    className="terminal-menu-item highlight"
+                                    onClick={() => {
+                                        setView('terminal_project');
+                                        setShowArchitecture(false);
+                                    }}
+                                >
+                                    <span className="menu-idx">[2]</span>
+                                    <span className="menu-info">
+                                        <strong>{language === 'pt' ? 'Projetos em Produção' : 'Production Projects'}</strong>
+                                        <small>{language === 'pt' ? 'CloudOps Hub, FinControl, Furdunço & mais' : 'CloudOps Hub, FinControl, Furdunço & more'}</small>
+                                    </span>
+                                    <ArrowRight size={14} className="menu-arrow" />
+                                </button>
+
+                                <button
+                                    type="button"
+                                    className="terminal-menu-item"
+                                    onClick={() => executeCliCommand('rman')}
+                                >
+                                    <span className="menu-idx">[3]</span>
+                                    <span className="menu-info">
+                                        <strong>{language === 'pt' ? 'Testar Comandos DBA' : 'Run DBA Commands'}</strong>
+                                        <small>{language === 'pt' ? 'Demo de RMAN, git log, Data Pump e skills' : 'RMAN, git log, Data Pump & skills demo'}</small>
+                                    </span>
+                                    <ArrowRight size={14} className="menu-arrow" />
+                                </button>
+
+                                <a
+                                    href={language === 'pt' ? '/curriculo_pt.pdf' : '/curriculo_en.pdf'}
+                                    download={language === 'pt' ? 'Jose_Vinicius_Lourenco_Curriculo.pdf' : 'Jose_Vinicius_Lourenco_Resume.pdf'}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="terminal-menu-item"
+                                >
+                                    <span className="menu-idx">[4]</span>
+                                    <span className="menu-info">
+                                        <strong>{language === 'pt' ? 'Baixar Currículo (PDF)' : 'Download Resume (PDF)'}</strong>
+                                        <small>{language === 'pt' ? 'Versão PT-BR pronta para recrutadores' : 'English version ready for recruiters'}</small>
+                                    </span>
+                                    <Download size={14} className="menu-arrow" />
+                                </a>
                             </div>
                         </div>
 
-                        {/* Badges de Especialidade */}
-                        <div className="terminal-tags-row">
-                            <span className="terminal-pill"><Database size={12} /> Oracle ATP / 19c</span>
-                            <span className="terminal-pill"><Database size={12} /> MongoDB & SQL Server</span>
-                            <span className="terminal-pill"><Server size={12} /> Linux SRE & Docker</span>
-                            <span className="terminal-pill"><Cloud size={12} /> OCI & Cloudflare</span>
-                        </div>
-
-                        {/* Telemetria SRE ao Vivo */}
-                        <div className="terminal-live-status-bar">
-                            <div className="status-item">
-                                <span className="pulse-green"></span>
-                                <span className="status-label">SYS:</span>
-                                <strong className="status-value-ok">NOMINAL</strong>
-                            </div>
-                            <div className="status-item">
-                                <MapPin size={11} className="status-icon" />
-                                <span className="status-label">{language === 'pt' ? 'LOCAL' : 'LOC'}:</span>
-                                <span className="status-value-cyan">Recife, BR</span>
-                            </div>
-                            <div className="status-item">
-                                <Activity size={11} className="status-icon" />
-                                <span className="status-label">LAT:</span>
-                                <span className="status-value-cyan">18ms</span>
-                            </div>
-                            <div className="status-item">
-                                <ShieldCheck size={11} className="status-icon" />
-                                <span className="status-label">UPTIME:</span>
-                                <span className="status-value-ok">99.98%</span>
-                            </div>
-                        </div>
-
-                        {/* Redes Sociais & Download do CV */}
-                        <div className="terminal-socials-row">
-                            <a 
-                                href="https://github.com/ViniScooper" 
-                                target="_blank" 
-                                rel="noopener noreferrer" 
-                                title="GitHub" 
-                                className="terminal-social-link"
-                            >
-                                <Github size={16} /> <span>GitHub</span>
-                            </a>
-                            <a 
-                                href="https://linkedin.com/in/jose-vinicius-louren%C3%A7o-1a6b9014a/" 
-                                target="_blank" 
-                                rel="noopener noreferrer" 
-                                title="LinkedIn" 
-                                className="terminal-social-link"
-                            >
-                                <Linkedin size={16} /> <span>LinkedIn</span>
-                            </a>
-                            <a 
-                                href="https://wa.me/5581995126839" 
-                                target="_blank" 
-                                rel="noopener noreferrer" 
-                                title="WhatsApp" 
-                                className="terminal-social-link"
-                            >
-                                <Phone size={15} /> <span>WhatsApp</span>
-                            </a>
-                            <button 
-                                type="button"
-                                onClick={handleCopyEmail}
-                                title={language === 'pt' ? 'Copiar E-mail' : 'Copy E-mail'} 
-                                className="terminal-social-link copy-email-btn"
-                                style={{
-                                    cursor: 'pointer',
-                                    borderColor: copiedEmail ? '#22c55e' : undefined,
-                                    color: copiedEmail ? '#22c55e' : undefined,
-                                    background: copiedEmail ? 'rgba(34, 197, 94, 0.12)' : undefined
-                                }}
-                            >
-                                {copiedEmail ? <Check size={14} /> : <Mail size={14} />}
-                                <span>{copiedEmail ? (language === 'pt' ? 'Copiado!' : 'Copied!') : 'E-mail'}</span>
-                            </button>
-                            <a 
-                                href="/curriculo_pt.pdf" 
-                                download="Jose_Vinicius_Lourenco_Curriculo.pdf"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                title="Baixar Currículo em Português (PDF)" 
-                                className="terminal-social-link cv-highlight"
-                            >
-                                <Download size={14} /> <span>Currículo (PT)</span>
-                            </a>
-                            <a 
-                                href="/curriculo_en.pdf" 
-                                download="Jose_Vinicius_Lourenco_Resume.pdf"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                title="Download Resume in English (PDF)" 
-                                className="terminal-social-link cv-highlight"
-                            >
-                                <Download size={14} /> <span>Resume (EN)</span>
-                            </a>
-                        </div>
-
-                        {/* CLI Interativo com Chips de Comandos */}
-                        <div className="terminal-interactive-cli">
+                        {/* CLI Interativo Preto Minimalista */}
+                        <div className="terminal-interactive-cli terminal-black-cli">
                             <form onSubmit={handleFormSubmit} className="terminal-cli-form">
                                 <span className="prompt-green">vini@dba-node-01</span>:<span className="prompt-blue">~</span>$&nbsp;
-                                <input 
-                                    type="text" 
+                                <input
+                                    type="text"
                                     value={cliInput}
                                     onChange={(e) => {
                                         setCliInput(e.target.value);
                                         if (historyIdx !== -1) setHistoryIdx(-1);
                                     }}
                                     onKeyDown={handleInputKeyDown}
-                                    placeholder={language === 'pt' ? 'help · git log · rman · neofetch (Tab / ↑)' : 'help · git log · rman · neofetch (Tab / ↑)'}
+                                    placeholder={language === 'pt' ? 'Digite um comando: help, git log, rman, expdp, neofetch...' : 'Type a command: help, git log, rman, expdp, neofetch...'}
                                     className="terminal-cli-input"
                                 />
                                 <button type="submit" style={{ background: 'none', border: 'none', color: '#20d6c7', cursor: 'pointer', padding: 0 }} title="Executar">
@@ -681,20 +660,19 @@ const TechHero = () => {
                                 </button>
                             </form>
 
-                            {/* Chips Rápidos de Comandos (enxuto e limpo) */}
                             <div className="terminal-cmd-chips">
-                                <span className="terminal-cmd-chip-label">{language === 'pt' ? 'Atalhos:' : 'Quick:'}</span>
+                                <span className="terminal-cmd-chip-label">{language === 'pt' ? 'Comandos:' : 'Try:'}</span>
                                 <button type="button" className="terminal-cmd-chip" onClick={() => executeCliCommand('git log')}>git log</button>
                                 <button type="button" className="terminal-cmd-chip" onClick={() => executeCliCommand('rman')}>rman</button>
+                                <button type="button" className="terminal-cmd-chip" onClick={() => executeCliCommand('expdp')}>expdp</button>
                                 <button type="button" className="terminal-cmd-chip" onClick={() => executeCliCommand('kubectl get skills')}>skills</button>
-                                <button type="button" className="terminal-cmd-chip" onClick={() => executeCliCommand(language === 'pt' ? 'cv pt' : 'cv en')}>
-                                    {language === 'pt' ? 'CV PDF' : 'Resume PDF'}
-                                </button>
+                                <button type="button" className="terminal-cmd-chip" onClick={() => executeCliCommand('neofetch')}>neofetch</button>
                                 <button type="button" className="terminal-cmd-chip" onClick={() => executeCliCommand('help')}>help</button>
-                                <button type="button" className="terminal-cmd-chip" onClick={() => executeCliCommand('clear')}>clear</button>
+                                {cliLog.length > 0 && (
+                                    <button type="button" className="terminal-cmd-chip" onClick={() => executeCliCommand('clear')}>clear</button>
+                                )}
                             </div>
 
-                            {/* Log rolável do Terminal */}
                             {cliLog.length > 0 && (
                                 <div className="terminal-cli-log" ref={cliLogRef}>
                                     {cliLog.map((entry, i) => (
@@ -709,46 +687,22 @@ const TechHero = () => {
                             )}
                         </div>
 
-                        {/* Ações Principais: Sobre Mim & Ver Projetos */}
-                        <div className="terminal-actions-grid">
-                            <button 
-                                className="terminal-action-card secondary"
-                                onClick={() => setView('terminal_about')}
-                            >
-                                <div className="action-card-icon-box">
-                                    <User size={18} />
-                                </div>
-                                <div className="action-card-text">
-                                    <span className="action-card-title">
-                                        {language === 'pt' ? 'Sobre Mim' : 'About Me'}
-                                    </span>
-                                    <span className="action-card-desc">
-                                        {language === 'pt' ? 'Trajetória, DBA & Experiência' : 'Career, DBA & SRE Experience'}
-                                    </span>
-                                </div>
-                                <ArrowRight size={16} className="action-card-arrow" />
+                        {/* Rodapé discreto de contato em 1 linha */}
+                        <div className="terminal-minimal-links">
+                            <a href="https://github.com/ViniScooper" target="_blank" rel="noopener noreferrer"><Github size={14} /> GitHub</a>
+                            <a href="https://linkedin.com/in/jose-vinicius-louren%C3%A7o-1a6b9014a/" target="_blank" rel="noopener noreferrer"><Linkedin size={14} /> LinkedIn</a>
+                            <a href="https://wa.me/5581995126839" target="_blank" rel="noopener noreferrer"><Phone size={13} /> WhatsApp</a>
+                            <button type="button" onClick={handleCopyEmail} className="minimal-link-btn">
+                                {copiedEmail ? <Check size={13} /> : <Mail size={13} />}
+                                {copiedEmail ? (language === 'pt' ? 'E-mail copiado' : 'Copied') : 'vviniciuslourenco@gmail.com'}
                             </button>
-
-                            <button 
-                                className="terminal-action-card primary"
-                                onClick={() => {
-                                    setView('terminal_project');
-                                    setShowArchitecture(false);
-                                }}
+                            <a
+                                href={language === 'pt' ? '/curriculo_en.pdf' : '/curriculo_pt.pdf'}
+                                target="_blank"
+                                rel="noopener noreferrer"
                             >
-                                <div className="action-card-icon-box">
-                                    <Radio size={18} />
-                                </div>
-                                <div className="action-card-text">
-                                    <span className="action-card-title">
-                                        {language === 'pt' ? 'Ver Projetos' : 'View Projects'}
-                                    </span>
-                                    <span className="action-card-desc">
-                                        {language === 'pt' ? 'CloudOps Hub, Furdunço, Boteco & mais' : 'CloudOps Hub, Furdunço, Boteco & more'}
-                                    </span>
-                                </div>
-                                <ArrowRight size={16} className="action-card-arrow" />
-                            </button>
+                                <Download size={13} /> {language === 'pt' ? 'CV (EN)' : 'CV (PT)'}
+                            </a>
                         </div>
                     </div>
 
