@@ -2258,3 +2258,253 @@ h4 {
 .terminal-cmd-chip {
   min-height: 30px;
 }
+
+/* === Pure Black Minimalist Terminal Prototype (branch: teste) === */
+.home-terminal-root,
+.tech-terminal-section {
+  background: #000000 !important;
+  min-height: 100vh !important;
+  padding: 0.75rem 1rem !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.terminal-rect-card {
+  background: #050709 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85) !important;
+  max-width: 780px !important;
+  width: 100% !important;
+  max-height: calc(100vh - 1.5rem) !important;
+  overflow-y: auto !important;
+  margin: 0 auto !important;
+}
+
+.terminal-fullscreen-window {
+  background: #050709 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85) !important;
+  max-width: 840px !important;
+  width: 100% !important;
+  max-height: calc(100vh - 1.5rem) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  margin: 0 auto !important;
+}
+
+.terminal-fullscreen-window .terminal-console-content,
+.terminal-fullscreen-window .terminal-project-body {
+  overflow-y: auto !important;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+}
+
+.terminal-titlebar {
+  background: #0b0e12 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  padding: 0.5rem 0.9rem !important;
+}
+
+.terminal-black-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem !important;
+  padding: 1.05rem 1.35rem !important;
+}
+
+.terminal-welcome-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+}
+
+.terminal-welcome-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.7rem;
+  color: #86efac;
+  margin-bottom: 0.1rem;
+}
+
+.terminal-welcome-greeting {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.78rem;
+  color: #20d6c7;
+  margin: 0;
+}
+
+.terminal-welcome-name {
+  font-size: clamp(1.35rem, 2.5vw, 1.7rem);
+  font-weight: 700;
+  color: #f8fafc;
+  letter-spacing: -0.02em;
+  margin: 0;
+  line-height: 1.15;
+}
+
+.terminal-welcome-role {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.78rem;
+  color: #cbd5e1;
+  margin: 0.05rem 0 0;
+}
+
+.terminal-welcome-role .dim {
+  color: #475569;
+  margin: 0 4px;
+}
+
+.terminal-welcome-bio {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  line-height: 1.45;
+  margin: 0.2rem 0 0;
+  max-width: 660px;
+}
+
+.terminal-menu-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.terminal-menu-prompt {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.78rem;
+  color: #e2e8f0;
+  margin: 0;
+}
+
+.terminal-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+@media (max-width: 640px) {
+  .terminal-black-body {
+    padding: 0.9rem 1rem !important;
+  }
+  .terminal-menu-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.terminal-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  background: #0a0d11;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #f1f5f9;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease, transform 0.15s ease;
+}
+
+.terminal-menu-item:hover {
+  background: #0f151b;
+  border-color: rgba(32, 214, 199, 0.45);
+  transform: translateY(-1px);
+}
+
+.terminal-menu-item.highlight {
+  border-color: rgba(32, 214, 199, 0.28);
+  background: rgba(32, 214, 199, 0.04);
+}
+
+.terminal-menu-item .menu-idx {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #20d6c7;
+  flex-shrink: 0;
+}
+
+.terminal-menu-item .menu-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex: 1;
+  min-width: 0;
+}
+
+.terminal-menu-item .menu-info strong {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+.terminal-menu-item .menu-info small {
+  font-size: 0.7rem;
+  color: #94a3b8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.terminal-menu-item .menu-arrow {
+  color: #64748b;
+  flex-shrink: 0;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.terminal-menu-item:hover .menu-arrow {
+  color: #20d6c7;
+  transform: translateX(2px);
+}
+
+.terminal-black-cli {
+  background: #000000 !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem !important;
+}
+
+.terminal-black-cli .terminal-cli-log {
+  max-height: 150px !important;
+  overflow-y: auto !important;
+}
+
+.terminal-minimal-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.1rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 0.74rem;
+}
+
+.terminal-minimal-links a,
+.terminal-minimal-links .minimal-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #94a3b8;
+  text-decoration: none;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-size: 0.74rem;
+  font-family: inherit;
+  transition: color 0.15s ease;
+}
+
+.terminal-minimal-links a:hover,
+.terminal-minimal-links .minimal-link-btn:hover {
+  color: #20d6c7;
+}
+
+.terminal-hotkey-hints {
+  padding: 0.4rem 1rem !important;
+  font-size: 0.7rem !important;
+}
