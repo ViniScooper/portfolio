@@ -2220,3 +2220,41 @@ h4 {
     line-height: 1.35 !important;
   }
 }
+
+/* === Clean Minimalist Visual Polish === */
+.sub-project-card {
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  box-shadow: none !important;
+  display: flex;
+  flex-direction: column;
+}
+
+.sub-project-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.sub-project-desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: #94a3b8;
+  line-height: 1.6;
+}
+
+.sub-project-stack {
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.career-desc {
+  color: #94a3b8 !important;
+  font-size: 0.84rem !important;
+  line-height: 1.6 !important;
+}
+
+.terminal-cmd-chip {
+  min-height: 30px;
+}

@@ -681,20 +681,16 @@ const TechHero = () => {
                                 </button>
                             </form>
 
-                            {/* Chips Rápidos de Comandos */}
+                            {/* Chips Rápidos de Comandos (enxuto e limpo) */}
                             <div className="terminal-cmd-chips">
                                 <span className="terminal-cmd-chip-label">{language === 'pt' ? 'Atalhos:' : 'Quick:'}</span>
-                                <button type="button" className="terminal-cmd-chip" onClick={() => executeCliCommand('help')}>help</button>
                                 <button type="button" className="terminal-cmd-chip" onClick={() => executeCliCommand('git log')}>git log</button>
-                                <button type="button" className="terminal-cmd-chip" onClick={() => executeCliCommand('kubectl get skills')}>kubectl get skills</button>
                                 <button type="button" className="terminal-cmd-chip" onClick={() => executeCliCommand('rman')}>rman</button>
-                                <button type="button" className="terminal-cmd-chip" onClick={() => executeCliCommand('expdp')}>expdp</button>
-                                <button type="button" className="terminal-cmd-chip" onClick={() => executeCliCommand('cv pt')}>curl cv_pt.pdf</button>
-                                <button type="button" className="terminal-cmd-chip" onClick={() => executeCliCommand('cv en')}>curl cv_en.pdf</button>
-                                <button type="button" className="terminal-cmd-chip" onClick={() => executeCliCommand('contact')}>contact</button>
-                                <button type="button" className="terminal-cmd-chip" onClick={() => executeCliCommand('copy email')}>
-                                    {copiedEmail ? '✓ email' : 'copy email'}
+                                <button type="button" className="terminal-cmd-chip" onClick={() => executeCliCommand('kubectl get skills')}>skills</button>
+                                <button type="button" className="terminal-cmd-chip" onClick={() => executeCliCommand(language === 'pt' ? 'cv pt' : 'cv en')}>
+                                    {language === 'pt' ? 'CV PDF' : 'Resume PDF'}
                                 </button>
+                                <button type="button" className="terminal-cmd-chip" onClick={() => executeCliCommand('help')}>help</button>
                                 <button type="button" className="terminal-cmd-chip" onClick={() => executeCliCommand('clear')}>clear</button>
                             </div>
 

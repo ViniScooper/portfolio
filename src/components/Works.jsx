@@ -94,7 +94,7 @@ const otherProjects = [
 const Works = () => {
     const { language } = useLanguage();
     const t = translations[language].works;
-    const [showMore, setShowMore] = useState(true);
+    const [showMore, setShowMore] = useState(false);
 
     return (
         <section id="works" className="works-section">
@@ -208,7 +208,7 @@ const Works = () => {
                                         {language === 'pt' ? p.descPt : p.descEn}
                                     </p>
                                     <div className="sub-project-stack">
-                                        {p.stack.slice(0, 4).map((tech, idx) => (
+                                        {p.stack.slice(0, 3).map((tech, idx) => (
                                             <span key={idx} className="sub-stack-pill">{tech}</span>
                                         ))}
                                     </div>
