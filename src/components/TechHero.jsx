@@ -340,10 +340,35 @@ const TechHero = () => {
         }
     };
 
-    // Animação de contagem dos números na aba Sobre Mim
-    const [animatedYears, setAnimatedYears] = useState(0);
-    const [animatedDbs, setAnimatedDbs] = useState(0);
-    const [animatedUptime, setAnimatedUptime] = useState('0.0');
+    // Métricas padronizadas com o CV (sem começar em valores reduzidos)
+    const [animatedYears] = useState(5);
+    const [animatedDbs] = useState(50);
+    const [animatedUptime] = useState('99.98');
+
+    // Re-traduz automaticamente a saída do terminal ao trocar PT <-> EN
+    useEffect(() => {
+        const reRenderCommand = (rawCmd) => {
+            const c = (rawCmd || '').trim().toLowerCase();
+            if (c === 'neofetch') return neofetch(language);
+            if (c === 'help') return help(language);
+            if (c === 'whoami') return whoami(language);
+            if (c === 'git log') return gitLog(language);
+            if (c === 'kubectl get skills') return kubectlSkills();
+            if (c === 'rman') return rmanDemo(language);
+            if (c === 'expdp') return expdpDemo(language);
+            if (c === 'uptime') return getUptime(language);
+            if (c === 'ls') return ls();
+            if (c === 'cat readme.md' || c === 'readme') return readme(language);
+            if (c === 'sudo rm -rf /') return sudoRm(language);
+            return null;
+        };
+        setCliLog((prev) =>
+            prev.map((entry) => {
+                const updated = reRenderCommand(entry.cmd);
+                return updated ? { ...entry, out: updated } : entry;
+            })
+        );
+    }, [language]);
 
     // Atalhos Globais de Teclado (ESC: Voltar, Setas: Navegar, L: Idioma)
     useEffect(() => {
@@ -365,34 +390,7 @@ const TechHero = () => {
         return () => window.removeEventListener('keydown', handleKeyDown);
     }, [view, showArchitecture, toggleLanguage]);
 
-    // Animação Count-up Sobre Mim
-    useEffect(() => {
-        if (view !== 'terminal_about') return;
-
-        const start = performance.now();
-            const duration = 1200;
-
-            const frame = (now) => {
-                const elapsed = now - start;
-                const progress = Math.min(elapsed / duration, 1);
-                const ease = 1 - Math.pow(1 - progress, 3);
-
-                setAnimatedYears(Math.floor(ease * 5));
-                setAnimatedDbs(Math.floor(ease * 50));
-                setAnimatedUptime((ease * 99.9).toFixed(1));
-
-                if (progress < 1) {
-                    requestAnimationFrame(frame);
-                } else {
-                    setAnimatedYears(5);
-                    setAnimatedDbs(50);
-                    setAnimatedUptime('99.9');
-                }
-            };
-
-        const reqId = requestAnimationFrame(frame);
-        return () => cancelAnimationFrame(reqId);
-    }, [view]);
+    // Métricas exibidas imediatamente com valores oficiais do CV (5+, 50+, 99.98%)
 
     const nextImage = () => {
         setShowArchitecture(false);
@@ -518,7 +516,7 @@ const TechHero = () => {
                         </div>
                         <span className="terminal-title-text">vini@cloud-ops: ~ (Recife, PE)</span>
                         
-                        {/* Seletor de Idioma Bilíngue Segmentado + Engrenagem Admin */}
+                        {/* Seletor de Idioma Bilíngue Segmentado */}
                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                             <div className="terminal-lang-switch-group" role="group" aria-label="Idioma / Language">
                                 <button 
@@ -538,24 +536,6 @@ const TechHero = () => {
                                     🇺🇸 EN
                                 </button>
                             </div>
-                            <Link
-                                to="/admin"
-                                title="Admin — Currículos por Vaga"
-                                style={{
-                                    display: 'inline-flex',
-                                    alignItems: 'center',
-                                    justifyContent: 'center',
-                                    width: '26px',
-                                    height: '26px',
-                                    borderRadius: '6px',
-                                    color: '#64748b',
-                                    border: '1px solid rgba(148,163,184,0.2)',
-                                    background: 'rgba(15,23,42,0.5)',
-                                    textDecoration: 'none'
-                                }}
-                            >
-                                <Settings size={13} />
-                            </Link>
                         </div>
                     </div>
 
@@ -693,7 +673,7 @@ const TechHero = () => {
                                         if (historyIdx !== -1) setHistoryIdx(-1);
                                     }}
                                     onKeyDown={handleInputKeyDown}
-                                    placeholder={language === 'pt' ? 'Digite "help", "git log", "rman", "neofetch"... (Tab completa, ↑ histórico)' : 'Type "help", "git log", "rman", "neofetch"... (Tab to complete, ↑ history)'}
+                                    placeholder={language === 'pt' ? 'help · git log · rman · neofetch (Tab / ↑)' : 'help · git log · rman · neofetch (Tab / ↑)'}
                                     className="terminal-cli-input"
                                 />
                                 <button type="submit" style={{ background: 'none', border: 'none', color: '#20d6c7', cursor: 'pointer', padding: 0 }} title="Executar">
@@ -846,7 +826,7 @@ const TechHero = () => {
                                     <div className="career-header">
                                         <span className="career-role">Database Administrator</span>
                                         <span className="career-company">In Forma Software</span>
-                                        <span className="career-period">{language === 'pt' ? 'Jul 2024 — Presente' : 'Jul 2024 — Present'}</span>
+                                        <span className="career-period">{language === 'pt' ? 'Jul 2024 — Dez 2026 (2a 5m)' : 'Jul 2024 — Dec 2026 (2y 5m)'}</span>
                                     </div>
                                     <p className="career-desc">
                                         {language === 'pt'
@@ -1158,7 +1138,7 @@ const TechHero = () => {
                             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '0.75rem' }}>
                                 {[
                                     { id: 13, name: 'Furdunço Café & Cultura', tag: 'React · Node.js · MySQL · Docker', img: '/projects/furdunco_live.png' },
-                                    { id: 12, name: 'Boteco do Severino (PDV)', tag: 'Node.js · MySQL 8 · Docker · Backup', img: '/projects/boteco_live.png' },
+                                    { id: 12, name: 'Boteco do Sivirino (PDV)', tag: 'Node.js · MySQL 8 · Docker · Backup', img: '/projects/boteco_live.png' },
                                     { id: 11, name: 'FinControl Cloud', tag: 'Node.js · Oracle ATP · ORDS REST', img: '/projects/fincontrol_live.png' },
                                     { id: 6, name: 'ByteDataEngine Lakehouse', tag: 'Python · FastAPI · OCI · SQL', img: '/bytedata_dashboard.png' }
                                 ].map((proj) => (

@@ -18,7 +18,7 @@ export const translations = {
             stats: [
                 { label: "ANOS COM TECNOLOGIA & DADOS", value: "5+" },
                 { label: "BANCOS OTIMIZADOS", value: "50+" },
-                { label: "DISPONIBILIDADE EM PROD", value: "99.9%" }
+                { label: "DISPONIBILIDADE EM PROD", value: "99.98%" }
             ]
         },
         skillLists: [
@@ -91,7 +91,7 @@ export const translations = {
             stats: [
                 { label: "YEARS WITH TECH & DATA", value: "5+" },
                 { label: "OPTIMIZED DATABASES", value: "50+" },
-                { label: "UPTIME IN PROD", value: "99.9%" }
+                { label: "UPTIME IN PROD", value: "99.98%" }
             ]
         },
         skillLists: [

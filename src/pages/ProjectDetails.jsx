@@ -199,7 +199,7 @@ Para garantir alta disponibilidade e um fluxo de CI/CD moderno, a arquitetura fo
             client: "Infraestrutura Privada / Open Source",
             stack: ["Next.js", "React 19", "Fastify", "Docker", "Oracle Cloud (OCI)", "Oracle ATP", "ORDS REST", "Cloudflare Tunnels", "SSH2", "SRE"],
             link: "https://github.com/ViniScooper/CloudOps_Hub",
-            liveLink: "https://cloudops-hub-dun.vercel.app/"
+            liveLink: "https://cloudopshub.com.br/landing"
         },
         11: {
             title: "FinControl — Gestão Financeira com Oracle ATP",
@@ -217,10 +217,11 @@ Para garantir alta disponibilidade e um fluxo de CI/CD moderno, a arquitetura fo
             year: "2026",
             client: "Projeto Fintech",
             stack: ["Node.js", "Express", "Docker", "Oracle Autonomous Database", "ORDS REST", "Oracle Cloud (OCI)", "Cloudflare Tunnels"],
+            link: "https://github.com/ViniScooper/controle-financeiro",
             liveLink: "https://controle-financeiro-mauve-two.vercel.app/"
         },
         12: {
-            title: "Boteco do Severino — PDV & Gestão Comercial",
+            title: "Boteco do Sivirino — PDV & Gestão Comercial",
             category: "FULL STACK / MYSQL / DOCKER",
             desc: `Sistema comercial completo para gestão de pedidos, cardápio digital, estoque e fechamento de caixa para o setor gastronômico.
 
@@ -235,6 +236,7 @@ Para garantir alta disponibilidade e um fluxo de CI/CD moderno, a arquitetura fo
             year: "2026",
             client: "Comércio / Gastronomia",
             stack: ["Node.js", "Express", "MySQL 8.0", "Docker", "Oracle Cloud (OCI)", "Cloudflare Tunnels", "Bash Automation"],
+            link: "https://github.com/ViniScooper/cardapio_digital",
             liveLink: "https://cardapiodigital-gamma.vercel.app/"
         },
         13: {
@@ -252,6 +254,7 @@ Para garantir alta disponibilidade e um fluxo de CI/CD moderno, a arquitetura fo
             year: "2026",
             client: "Furdunço Café & Cultura",
             stack: ["React", "Vite", "Node.js", "MySQL", "Docker", "Oracle Cloud (OCI)", "Cloudflare Tunnels"],
+            link: "https://github.com/ViniScooper/furdunco-cafe-cultura",
             liveLink: "https://furdunco-cafe-cultura.vercel.app/"
         },
     },
@@ -449,7 +452,7 @@ To ensure high availability and modern CI/CD flow, the architecture uses Decoupl
             client: "Private Infrastructure / Open Source",
             stack: ["Next.js", "React 19", "Fastify", "Docker", "Oracle Cloud (OCI)", "Oracle ATP", "ORDS REST", "Cloudflare Tunnels", "SSH2", "SRE"],
             link: "https://github.com/ViniScooper/CloudOps_Hub",
-            liveLink: "https://cloudops-hub-dun.vercel.app/"
+            liveLink: "https://cloudopshub.com.br/landing"
         },
         11: {
             title: "FinControl — Financial Management with Oracle ATP",
@@ -467,10 +470,11 @@ To ensure high availability and modern CI/CD flow, the architecture uses Decoupl
             year: "2026",
             client: "Fintech Project",
             stack: ["Node.js", "Express", "Docker", "Oracle Autonomous Database", "ORDS REST", "Oracle Cloud (OCI)", "Cloudflare Tunnels"],
+            link: "https://github.com/ViniScooper/controle-financeiro",
             liveLink: "https://controle-financeiro-mauve-two.vercel.app/"
         },
         12: {
-            title: "Boteco do Severino — POS & Commercial Management",
+            title: "Boteco do Sivirino — POS & Commercial Management",
             category: "FULL STACK / MYSQL / DOCKER",
             desc: `Commercial management system for orders, digital menu, inventory, and point-of-sale operations in gastronomy.
 
@@ -485,6 +489,7 @@ To ensure high availability and modern CI/CD flow, the architecture uses Decoupl
             year: "2026",
             client: "Retail / Gastronomy",
             stack: ["Node.js", "Express", "MySQL 8.0", "Docker", "Oracle Cloud (OCI)", "Cloudflare Tunnels", "Bash Automation"],
+            link: "https://github.com/ViniScooper/cardapio_digital",
             liveLink: "https://cardapiodigital-gamma.vercel.app/"
         },
         13: {
@@ -502,6 +507,7 @@ To ensure high availability and modern CI/CD flow, the architecture uses Decoupl
             year: "2026",
             client: "Furdunço Café & Cultura",
             stack: ["React", "Vite", "Node.js", "MySQL", "Docker", "Oracle Cloud (OCI)", "Cloudflare Tunnels"],
+            link: "https://github.com/ViniScooper/furdunco-cafe-cultura",
             liveLink: "https://furdunco-cafe-cultura.vercel.app/"
         },
     }

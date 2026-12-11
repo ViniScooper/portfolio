@@ -21,7 +21,7 @@ const featuredHeroProject = {
     descPt: "Plataforma privada de observabilidade e confiabilidade de infraestrutura (SRE) com auto-healing ativo por sondas HTTP, streaming de Docker logs sem SSH e séries temporais no Oracle Autonomous Database (ATP Always Free) com praticamente zero impacto de RAM no servidor.",
     descEn: "Private cloud observability and SRE platform featuring active HTTP probing auto-healing, SSH-less live container logging, and historical time-series persisted in Oracle Autonomous Database (ATP Always Free) with under 10 MB RAM host overhead.",
     stack: ["Next.js 16", "React 19", "Fastify", "Docker", "Oracle ATP", "ORDS REST", "Cloudflare Tunnels", "SRE"],
-    demoUrl: "https://cloudops-hub-dun.vercel.app/",
+    demoUrl: "https://cloudopshub.com.br/landing",
     githubUrl: "https://github.com/ViniScooper/CloudOps_Hub"
 };
 
@@ -33,7 +33,9 @@ const otherProjects = [
         image: "/projects/fincontrol_live.png",
         descPt: "Controle financeiro corporativo desacoplado com API Node.js conteinerizada em Docker e banco transacional Oracle ATP via ORDS REST.",
         descEn: "Decoupled financial management system with Dockerized Node.js API and Oracle Autonomous Database (ATP) persistence via ORDS REST.",
-        stack: ["Node.js", "Express", "Docker", "Oracle ATP", "ORDS REST", "Cloudflare Tunnels"]
+        stack: ["Node.js", "Express", "Docker", "Oracle ATP", "ORDS REST", "Cloudflare Tunnels"],
+        demoUrl: "https://controle-financeiro-mauve-two.vercel.app/",
+        githubUrl: "https://github.com/ViniScooper/controle-financeiro"
     },
     {
         id: 13,
@@ -42,16 +44,20 @@ const otherProjects = [
         image: "/projects/furdunco_live.png",
         descPt: "Plataforma completa de cardápio digital, pedidos delivery e gestão administrativa com API Node.js em Docker, banco relacional MySQL e monitoramento integrado ao CloudOps Hub.",
         descEn: "Full-stack digital menu, delivery ordering, and admin management platform with Dockerized Node.js API, MySQL relational database, and CloudOps Hub observability.",
-        stack: ["React", "Vite", "Node.js", "MySQL", "Docker", "Cloudflare Tunnels"]
+        stack: ["React", "Vite", "Node.js", "MySQL", "Docker", "Cloudflare Tunnels"],
+        demoUrl: "https://furdunco-cafe-cultura.vercel.app/",
+        githubUrl: "https://github.com/ViniScooper/furdunco-cafe-cultura"
     },
     {
         id: 12,
-        title: "Boteco do Severino — PDV & Gestão",
+        title: "Boteco do Sivirino — PDV & Gestão",
         category: "FULL STACK / MYSQL / DOCKER",
         image: "/projects/boteco_live.png",
         descPt: "Sistema comercial e PDV ágil para setor gastronômico com MySQL dedicado em Docker e pipeline de backup automatizado .sql.gz no CloudOps Hub.",
         descEn: "Commercial POS and inventory management system with dedicated MySQL in Docker and automated .sql.gz snapshot pipelines in CloudOps Hub.",
-        stack: ["Node.js", "Express", "MySQL 8.0", "Docker", "Cloudflare Tunnels", "Bash"]
+        stack: ["Node.js", "Express", "MySQL 8.0", "Docker", "Cloudflare Tunnels", "Bash"],
+        demoUrl: "https://cardapiodigital-gamma.vercel.app/",
+        githubUrl: "https://github.com/ViniScooper/cardapio_digital"
     },
     {
         id: 6,
@@ -60,7 +66,8 @@ const otherProjects = [
         image: "/bytedata_dashboard.png",
         descPt: "Motor de abstração e governança de dados (Data Fabric) metadata-driven para orquestração de pipelines e analytics em OCI.",
         descEn: "Metadata-driven Data Fabric engine for pipeline orchestration and analytics governance in Oracle Cloud Infrastructure.",
-        stack: ["Python", "FastAPI", "Oracle Cloud (OCI)", "SQL", "Data Pipelines"]
+        stack: ["Python", "FastAPI", "Oracle Cloud (OCI)", "SQL", "Data Pipelines"],
+        githubUrl: "https://github.com/ViniScooper/bytedata-order-api"
     },
     {
         id: 7,
@@ -69,7 +76,8 @@ const otherProjects = [
         image: "/Gemini_Generated_Image_uuie5duuie5duuie.png",
         descPt: "Sistema integrado de frente de caixa e retaguarda com suporte a alta concorrência e fechamento fiscal.",
         descEn: "Integrated point-of-sale and backoffice system built for high-concurrency retail operations.",
-        stack: ["React", "Node.js", "Azure", "SQL Database"]
+        stack: ["React", "Node.js", "Azure", "SQL Database"],
+        githubUrl: "https://github.com/ViniScooper/pdv_byte"
     },
     {
         id: 9,
@@ -78,7 +86,8 @@ const otherProjects = [
         image: "/job_tracker1.png",
         descPt: "Hub de gestão de carreira com Kanban interativo drag-and-drop, métricas e integração de autenticação.",
         descEn: "Interactive career management platform with drag-and-drop kanban boards, metrics, and auth integration.",
-        stack: ["React 19", "Vite", "dnd-kit", "Recharts", "Vercel"]
+        stack: ["React 19", "Vite", "dnd-kit", "Recharts", "Vercel"],
+        demoUrl: "https://job-tracker-lac-five.vercel.app/login"
     }
 ];
 
@@ -203,9 +212,33 @@ const Works = () => {
                                             <span key={idx} className="sub-stack-pill">{tech}</span>
                                         ))}
                                     </div>
-                                    <Link to={`/project/${p.id}`} className="sub-project-link">
-                                        {language === 'pt' ? 'Ver Detalhes do Projeto' : 'View Project Details'} ➔
-                                    </Link>
+                                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center', marginTop: '8px' }}>
+                                        <Link to={`/project/${p.id}`} className="sub-project-link">
+                                            {language === 'pt' ? 'Detalhes' : 'Details'} ➔
+                                        </Link>
+                                        {p.demoUrl && (
+                                            <a
+                                                href={p.demoUrl}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="sub-project-link"
+                                                style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+                                            >
+                                                <ExternalLink size={13} /> Demo
+                                            </a>
+                                        )}
+                                        {p.githubUrl && (
+                                            <a
+                                                href={p.githubUrl}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="sub-project-link"
+                                                style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+                                            >
+                                                <Github size={13} /> GitHub
+                                            </a>
+                                        )}
+                                    </div>
                                 </div>
                             </div>
                         ))}

@@ -4,14 +4,10 @@
 const careerStart = new Date('2022-01-01T00:00:00-03:00');
 
 export const getUptime = (lang) => {
-    const diffMs = Date.now() - careerStart.getTime();
-    const days = Math.floor(diffMs / 86400000);
-    const years = Math.floor(days / 365);
-    const remDays = days % 365;
     const now = new Date().toLocaleTimeString('pt-BR', { hour12: false });
     return lang === 'pt'
-        ? ` ${now} up ${years} anos, ${remDays} dias,  1 user,  load average: 0.42, 0.38, 0.35\n (carreira em produção desde Jan/2022 — SLA atual: 99.98%)`
-        : ` ${now} up ${years} years, ${remDays} days,  1 user,  load average: 0.42, 0.38, 0.35\n (production career since Jan/2022 — current SLA: 99.98%)`;
+        ? ` ${now} up 5+ anos em produção,  1 user,  load average: 0.42, 0.38, 0.35\n (carreira em produção desde Jan/2022 — SLA atual: 99.98%)`
+        : ` ${now} up 5+ years in production,  1 user,  load average: 0.42, 0.38, 0.35\n (production career since Jan/2022 — current SLA: 99.98%)`;
 };
 
 export const neofetch = (lang) => `        .--.          vini@dba-node-01
@@ -24,7 +20,7 @@ export const neofetch = (lang) => `        .--.          vini@dba-node-01
                       Cloud:   OCI · AWS (RDS/EC2/S3) · Cloudflare
                       IaC:     Terraform · Flyway · Docker · GitHub Actions
                       Shell:   bash 5.2 (rlwrap enabled)
-                      Uptime:  ${new Date().getFullYear() - 2022}+ ${lang === 'pt' ? 'anos em produção' : 'years in production'} · SLA 99.98%
+                      Uptime:  5+ ${lang === 'pt' ? 'anos em produção' : 'years in production'} · SLA 99.98%
                       ${lang === 'pt' ? 'Local' : 'Location'}:   Recife, BR (${lang === 'pt' ? 'Remoto Global' : 'Global Remote'})
 
 ${lang === 'pt' ? 'Digite "help" para ver os comandos.' : 'Type "help" to list commands.'}`;
@@ -76,7 +72,7 @@ export const whoami = (lang) => lang === 'pt'
 export const gitLog = (lang) => lang === 'pt'
     ? `commit a7f3c21 (HEAD -> main, tag: dba-pleno)
 Author: José Vinícius <vviniciuslourenco@gmail.com>
-Date:   Jul 2024 — Presente
+Date:   Jul 2024 — Dez 2026
     feat: DBA Pleno @ In Forma Software
     - Oracle 19c/21c Multitenant + Data Guard (SLA 99.98%)
     - RMAN: PITR, Archivelogs, validação física de backups
@@ -93,7 +89,7 @@ Date:   Jan 2022 — Mar 2023
     init: Estágio em Desenvolvimento @ KarneKeijo Logística`
     : `commit a7f3c21 (HEAD -> main, tag: mid-level-dba)
 Author: José Vinícius <vviniciuslourenco@gmail.com>
-Date:   Jul 2024 — Present
+Date:   Jul 2024 — Dec 2026
     feat: Mid-Level DBA @ In Forma Software
     - Oracle 19c/21c Multitenant + Data Guard (99.98% SLA)
     - RMAN: PITR, Archivelogs, physical backup validation
@@ -110,14 +106,14 @@ Date:   Jan 2022 — Mar 2023
     init: Software Development Intern @ KarneKeijo Logistics`;
 
 export const kubectlSkills = () => `NAME                         READY   STATUS    RESTARTS   AGE
-oracle-dba-19c-21c-23ai      1/1     Running   0          4y
-oracle-rman-pitr             1/1     Running   0          4y
-oracle-datapump-expdp        1/1     Running   0          4y
+oracle-dba-19c-21c-23ai      1/1     Running   0          5y
+oracle-rman-pitr             1/1     Running   0          5y
+oracle-datapump-expdp        1/1     Running   0          5y
 oracle-multitenant-cdb-pdb   1/1     Running   0          3y
 postgresql-aws-rds-aurora    1/1     Running   0          3y
 aws-dms-cdc-migrations       1/1     Running   0          3y
-linux-sre-ubuntu-ol-rhel     1/1     Running   0          4y
-bash-python-automation       1/1     Running   0          4y
+linux-sre-ubuntu-ol-rhel     1/1     Running   0          5y
+bash-python-automation       1/1     Running   0          5y
 terraform-iac                1/1     Running   0          3y
 flyway-cicd                  1/1     Running   0          3y
 docker-containers            1/1     Running   0          3y

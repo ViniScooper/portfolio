@@ -2190,3 +2190,33 @@ h4 {
 @media (max-width: 640px) {
   .terminal-cli-log { max-height: 240px; font-size: 0.66rem; }
 }
+
+/* === Polish: Timeline overlap fix & Mobile terminal scroll === */
+.terminal-window-bar,
+.terminal-rect-header {
+  position: relative;
+  z-index: 20;
+}
+
+.terminal-career-timeline {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+}
+
+.terminal-cli-output,
+.terminal-cli-output pre,
+.cli-entry-out {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 640px) {
+  .terminal-cli-output,
+  .terminal-cli-output pre,
+  .cli-entry-out {
+    font-size: 0.68rem !important;
+    line-height: 1.35 !important;
+  }
+}
