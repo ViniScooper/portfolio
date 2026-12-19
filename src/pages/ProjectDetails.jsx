@@ -568,28 +568,22 @@ const ProjectDetails = () => {
             "/Captura de tela 2026-03-10 213010.png",
             "/Captura de tela 2026-03-10 213041.png"
         ],
-        '10': [
-            "/Gemini_Generated_Image_m3mlltm3mlltm3ml.png",
-            "/bytedata_dashboard.png"
-        ],
+        '10': [],
         '11': [
-            "/projects/fincontrol_live.png",
-            "/monitor_relatorios.png"
+            "/projects/fincontrol_live.png"
         ],
         '12': [
-            "/projects/boteco_live.png",
-            "/pdv.png",
-            "/BYTE_PDV.png"
+            "/projects/boteco_live.png"
         ],
         '13': [
-            "/projects/furdunco_live.png",
-            "/furdunco_logo.jpg"
+            "/projects/furdunco_live.png"
         ]
     };
 
     if (!project) return <div className="container" style={{ padding: '20rem 0' }}>{t.notFound}</div>;
 
-    const currentImages = projectImages[id] || [images[id]];
+    const currentImages = projectImages[id] !== undefined ? projectImages[id] : (images[id] ? [images[id]] : []);
+    const hasImages = currentImages.length > 0;
 
     const nextImage = () => {
         setCurrentImageIndex((prev) => (prev + 1) % currentImages.length);
@@ -650,26 +644,28 @@ const ProjectDetails = () => {
                         <h1 className="terminal-project-heading" style={{ marginTop: '0.5rem' }}>{project.title}</h1>
                     </div>
 
-                    <div className="terminal-page-tabs">
-                        <button
-                            type="button"
-                            className={`terminal-page-tab ${activeTab === 'preview' ? 'active' : ''}`}
-                            onClick={() => setActiveTab('preview')}
-                        >
-                            <Monitor size={13} style={{ display: 'inline', verticalAlign: '-2px', marginRight: '5px' }} />
-                            {language === 'pt' ? '1. Prints & Preview' : '1. Live Screenshots'}
-                        </button>
-                        <button
-                            type="button"
-                            className={`terminal-page-tab ${activeTab === 'specs' ? 'active' : ''}`}
-                            onClick={() => setActiveTab('specs')}
-                        >
-                            <Layers size={13} style={{ display: 'inline', verticalAlign: '-2px', marginRight: '5px' }} />
-                            {language === 'pt' ? '2. Arquitetura & Stack' : '2. Architecture & Stack'}
-                        </button>
-                    </div>
+                    {hasImages && (
+                        <div className="terminal-page-tabs">
+                            <button
+                                type="button"
+                                className={`terminal-page-tab ${activeTab === 'preview' ? 'active' : ''}`}
+                                onClick={() => setActiveTab('preview')}
+                            >
+                                <Monitor size={13} style={{ display: 'inline', verticalAlign: '-2px', marginRight: '5px' }} />
+                                {language === 'pt' ? '1. Prints & Preview' : '1. Live Screenshots'}
+                            </button>
+                            <button
+                                type="button"
+                                className={`terminal-page-tab ${activeTab === 'specs' ? 'active' : ''}`}
+                                onClick={() => setActiveTab('specs')}
+                            >
+                                <Layers size={13} style={{ display: 'inline', verticalAlign: '-2px', marginRight: '5px' }} />
+                                {language === 'pt' ? '2. Arquitetura & Stack' : '2. Architecture & Stack'}
+                            </button>
+                        </div>
+                    )}
 
-                    {activeTab === 'preview' && (
+                    {hasImages && activeTab === 'preview' && (
                         <div className="terminal-monitor-box">
                             <div className="terminal-monitor-top">
                                 <span className="terminal-monitor-screen-title">
