@@ -1,12 +1,8 @@
 import React from 'react';
-import TechHero from '../components/TechHero';
+import PortfolioOnePage from '../components/PortfolioOnePage';
 
 const Home = () => {
-    return (
-        <div className="home-terminal-root">
-            <TechHero />
-        </div>
-    );
+    return <PortfolioOnePage />;
 };
 
 export default Home;
