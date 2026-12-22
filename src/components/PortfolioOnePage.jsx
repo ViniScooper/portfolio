@@ -47,6 +47,30 @@ const FLAGSHIP = {
 
 const SECONDARY_PROJECTS = [
     {
+        id: 14,
+        title: 'Lottus Crochê — E-commerce Cloud',
+        badgePt: 'Em produção · Cliente ativo',
+        badgeEn: 'Live in production · Active client',
+        descPt: 'Loja em operação migrada com zero downtime para Oracle ATP (ORDS REST) e OCI Object Storage Bucket em WebP — latência de 9s → 98ms e mídia 89% mais leve.',
+        descEn: 'Live e-commerce migrated with zero downtime to Oracle ATP (ORDS REST) and OCI Object Storage Bucket in WebP — latency cut from 9s → 98ms and 89% lighter media.',
+        image: 'https://objectstorage.sa-saopaulo-1.oraclecloud.com/n/gr88wz9mdro0/b/lottus-fotos/o/1797867546190-332711.webp',
+        stack: ['Oracle ATP', 'OCI Bucket', 'Node.js', 'WebP'],
+        demoUrl: 'https://lottus-eight.vercel.app/',
+        githubUrl: 'https://github.com/ViniScooper/Lottus'
+    },
+    {
+        id: 15,
+        title: 'WiseEnglish — Plataforma CEFR (A1–C2)',
+        badgePt: 'Em produção · Alunos ativos',
+        badgeEn: 'Live in production · Active students',
+        descPt: 'Plataforma EdTech completa (48 lições, 420 atividades, trilha em zigue-zague, Roleplay por voz e Certificação PDF) com backend Zero-ORM em Oracle ATP via ORDS REST.',
+        descEn: 'Full CEFR EdTech platform (48 lessons, 420 exercises, zigzag trail, voice Roleplay, and PDF certification) powered by a Zero-ORM Node.js backend on Oracle ATP via ORDS REST.',
+        image: '/projects/wiseenglish_preview.svg',
+        stack: ['React', 'Oracle ATP', 'ORDS REST', 'Cloudflare'],
+        demoUrl: 'https://plataforma-ingles-nine.vercel.app/',
+        githubUrl: 'https://github.com/ViniScooper/plataforma_ingles'
+    },
+    {
         id: 6,
         title: 'ByteDataEngine Lakehouse',
         descPt: 'Motor metadata-driven (Data Fabric) para orquestração de pipelines e governança de dados em OCI.',
