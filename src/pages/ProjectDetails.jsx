@@ -257,6 +257,42 @@ Para garantir alta disponibilidade e um fluxo de CI/CD moderno, a arquitetura fo
             link: "https://github.com/ViniScooper/furdunco-cafe-cultura",
             liveLink: "https://furdunco-cafe-cultura.vercel.app/"
         },
+        14: {
+            title: "Lottus Crochê — E-commerce & Migração Oracle ATP + OCI Bucket",
+            category: "E-COMMERCE / ORACLE ATP / OCI BUCKET",
+            desc: `Loja virtual e painel administrativo em produção para marca de crochê artesanal, re-arquitetada com migração zero-downtime de MongoDB/Prisma + disco local para Oracle Autonomous Database (ATP) e OCI Object Storage Bucket.
+
+🚀 RESULTADOS REAIS DE PERFORMANCE & ENGENHARIA:
+• Latência de API (-99%): Rota GET /config reduzida de 9.064 ms (cold start MongoDB/Prisma) para 98 ms com Oracle ATP (ORDS REST) + cache em memória invalidado em tempo real no Admin.
+• Otimização de Mídia (-89%): Migração de 31 fotos de produção para o bucket OCI lottus-fotos (sa-saopaulo-1) convertidas em WebP — reduzindo de 26,21 MB para 2,85 MB (foto do Hero de 1,32 MB → 129,8 KB).
+• Zero Carga de Mídia na VM: Imagens servidas direto pelo OCI Object Storage com Cache-Control imutável de 1 ano e compressão automática WebP no navegador antes do upload.
+
+🗄️ MIGRAÇÃO ZERO-DOWNTIME (100% DE INTEGRIDADE):
+• Snapshot completo pré-migração (JSON + tarball de uploads) e validação 1-para-1 em 9 tabelas relacionais LOT_* no Oracle ATP (produtos, coleções, pedidos, estoque, reviews, configurações e usuários) com rollback preservado.`,
+            year: "2026",
+            client: "Lottus Crochê",
+            stack: ["React", "Vite", "Node.js", "Express", "Oracle ATP", "ORDS REST", "OCI Object Storage", "WebP", "PM2"],
+            link: "https://github.com/ViniScooper/Lottus",
+            liveLink: "https://lottus-eight.vercel.app/"
+        },
+        15: {
+            title: "WiseEnglish — Plataforma CEFR (A1–C2) em Oracle ATP",
+            category: "EDTECH / ORACLE ATP / FULL STACK",
+            desc: `Plataforma completa de ensino de inglês alinhada ao padrão internacional CEFR (A1 até C2), com 48 lições, 420 atividades interativas, slides visuais, Roleplay de conversação por voz, Treino de Ouvido e Diploma Oficial em PDF.
+
+🎓 EXPERIÊNCIA PEDAGÓGICA & GAMIFICAÇÃO:
+• Trilha em Zigue-Zague (A1 → C2): Progresso visual por lição, meta diária, calendário de ofensiva de 30 dias, Caderno de Erros inteligente e Conquistas/Medalhas.
+• Roleplay & Listening: 6 cenários reais de conversação com microfone (Web Speech API) e ditado com correção palavra por palavra.
+• Gestão Comercial & Professores: Painel Admin com controle de planos mensais, validade, renovação rápida (+30d) e perfis separados de Administrador e Professor.
+
+☁️ ARQUITETURA CLOUD DE BAIXO CONSUMO:
+• Zero-ORM na VM Oracle (OCI): Backend Node.js rodando via systemd + Cloudflare Tunnel conectado ao Oracle Autonomous Database (ATP Always Free) via ORDS REST API.`,
+            year: "2026",
+            client: "WiseEnglish",
+            stack: ["React", "Vite", "MUI", "Node.js", "Oracle ATP", "ORDS REST", "Cloudflare Tunnels", "Web Speech API"],
+            link: "https://github.com/ViniScooper/plataforma_ingles",
+            liveLink: "https://plataforma-ingles-nine.vercel.app/"
+        },
     },
     en: {
         1: {
@@ -510,6 +546,42 @@ To ensure high availability and modern CI/CD flow, the architecture uses Decoupl
             link: "https://github.com/ViniScooper/furdunco-cafe-cultura",
             liveLink: "https://furdunco-cafe-cultura.vercel.app/"
         },
+        14: {
+            title: "Lottus Crochê — E-commerce & Oracle ATP + OCI Bucket Migration",
+            category: "E-COMMERCE / ORACLE ATP / OCI BUCKET",
+            desc: `Production e-commerce store and admin panel for an artisanal crochet brand, re-architected via a zero-downtime migration from MongoDB/Prisma + local VM disk to Oracle Autonomous Database (ATP) and OCI Object Storage Bucket.
+
+🚀 REAL-WORLD PERFORMANCE & CLOUD ENGINEERING IMPACT:
+• API Latency (-99%): GET /config cut from 9,064 ms (MongoDB/Prisma cold start) down to 98 ms using Oracle ATP (ORDS REST) + in-memory cache invalidated on admin updates.
+• Media Optimization (-89%): Migrated all 31 production photos to OCI bucket lottus-fotos (sa-saopaulo-1) in WebP — shrinking total size from 26.21 MB to 2.85 MB (Hero image from 1.32 MB → 129.8 KB).
+• Zero Media Load on VM: Images served directly from OCI Object Storage with 1-year immutable Cache-Control and automatic client-side WebP compression before upload.
+
+🗄️ ZERO-DOWNTIME MIGRATION (100% DATA PARITY):
+• Full pre-migration snapshot (JSON + uploads archive) and 1-to-1 row count verification across 9 relational LOT_* tables in Oracle ATP with instant rollback preserved.`,
+            year: "2026",
+            client: "Lottus Crochê",
+            stack: ["React", "Vite", "Node.js", "Express", "Oracle ATP", "ORDS REST", "OCI Object Storage", "WebP", "PM2"],
+            link: "https://github.com/ViniScooper/Lottus",
+            liveLink: "https://lottus-eight.vercel.app/"
+        },
+        15: {
+            title: "WiseEnglish — CEFR (A1–C2) Learning Platform on Oracle ATP",
+            category: "EDTECH / ORACLE ATP / FULL STACK",
+            desc: `Complete English learning platform aligned to the international CEFR framework (A1 to C2), featuring 48 lessons, 420 interactive exercises, visual slide decks, voice conversation Roleplay, Listening dictation, and printable CEFR PDF diplomas.
+
+🎓 PEDAGOGICAL & GAMIFIED EXPERIENCE:
+• Zigzag Learning Trail (A1 → C2): Visual lesson progression, daily goals, 30-day study heatmap, Mistake Book review, and achievement badges.
+• Voice Roleplay & Listening: 6 real-world scenarios with microphone speech evaluation (Web Speech API) and word-by-word dictation feedback.
+• Admin & Teacher Portal: Subscription plan management, expiration controls (+30d quick renew), and separate Admin/Teacher roles.
+
+☁️ LOW-FOOTPRINT CLOUD ARCHITECTURE:
+• Zero-ORM on Oracle Cloud VM: Lightweight Node.js backend managed by systemd + Cloudflare Tunnels connected to Oracle Autonomous Database (ATP Always Free) via ORDS REST.`,
+            year: "2026",
+            client: "WiseEnglish",
+            stack: ["React", "Vite", "MUI", "Node.js", "Oracle ATP", "ORDS REST", "Cloudflare Tunnels", "Web Speech API"],
+            link: "https://github.com/ViniScooper/plataforma_ingles",
+            liveLink: "https://plataforma-ingles-nine.vercel.app/"
+        },
     }
 };
 
@@ -522,7 +594,9 @@ const images = {
     "10": "/Gemini_Generated_Image_m3mlltm3mlltm3ml.png",
     "11": "/projects/fincontrol_live.png",
     "12": "/projects/boteco_live.png",
-    "13": "/projects/furdunco_live.png"
+    "13": "/projects/furdunco_live.png",
+    "14": "https://objectstorage.sa-saopaulo-1.oraclecloud.com/n/gr88wz9mdro0/b/lottus-fotos/o/1797867546190-332711.webp",
+    "15": "/projects/wiseenglish_preview.svg"
 };
 
 const ProjectDetails = () => {
@@ -577,6 +651,12 @@ const ProjectDetails = () => {
         ],
         '13': [
             "/projects/furdunco_live.png"
+        ],
+        '14': [
+            "https://objectstorage.sa-saopaulo-1.oraclecloud.com/n/gr88wz9mdro0/b/lottus-fotos/o/1797867546190-332711.webp"
+        ],
+        '15': [
+            "/projects/wiseenglish_preview.svg"
         ]
     };
 

@@ -27,6 +27,28 @@ const featuredHeroProject = {
 
 const otherProjects = [
     {
+        id: 14,
+        title: "Lottus Crochê — E-commerce & Migração Oracle ATP + OCI Bucket",
+        category: "E-COMMERCE / ORACLE ATP / OCI BUCKET",
+        image: "https://objectstorage.sa-saopaulo-1.oraclecloud.com/n/gr88wz9mdro0/b/lottus-fotos/o/1797867546190-332711.webp",
+        descPt: "E-commerce artesanal em produção migrado com zero downtime de MongoDB/Prisma para Oracle ATP (ORDS REST) e OCI Object Storage Bucket em WebP — reduzindo latência de /config de 9s para 98ms e peso das fotos de 26,2 MB para 2,85 MB.",
+        descEn: "Production artisanal e-commerce migrated with zero downtime from MongoDB/Prisma to Oracle ATP (ORDS REST) and OCI Object Storage Bucket in WebP — cutting /config latency from 9s to 98ms and media footprint from 26.2 MB to 2.85 MB.",
+        stack: ["React", "Node.js", "Oracle ATP", "OCI Object Storage", "WebP", "ORDS REST"],
+        demoUrl: "https://lottus-eight.vercel.app/",
+        githubUrl: "https://github.com/ViniScooper/Lottus"
+    },
+    {
+        id: 15,
+        title: "WiseEnglish — Plataforma CEFR (A1–C2) em Oracle ATP",
+        category: "EDTECH / ORACLE ATP / FULL STACK",
+        image: "/projects/wiseenglish_preview.svg",
+        descPt: "Plataforma completa de ensino de inglês padrão internacional CEFR (48 lições, 420 atividades, trilha em zigue-zague, Roleplay por voz e Certificação em PDF) com backend Zero-ORM em Oracle ATP via ORDS REST e Cloudflare Tunnels.",
+        descEn: "Full CEFR-aligned English learning platform (48 lessons, 420 exercises, zigzag trail, voice Roleplay, and PDF certification) powered by a Zero-ORM Node.js backend on Oracle ATP via ORDS REST and Cloudflare Tunnels.",
+        stack: ["React", "MUI", "Node.js", "Oracle ATP", "ORDS REST", "Cloudflare Tunnels"],
+        demoUrl: "https://plataforma-ingles-nine.vercel.app/",
+        githubUrl: "https://github.com/ViniScooper/plataforma_ingles"
+    },
+    {
         id: 11,
         title: "FinControl — Gestão Financeira Cloud",
         category: "FINTECH / ORACLE ATP / DOCKER",
