@@ -45,6 +45,17 @@ export const DEFAULT_RESUMES = [
         ]
       },
       {
+        role: 'Estágio em DevOps',
+        company: 'VANACI',
+        location: 'Portugal (Remoto)',
+        period: 'Jan 2024 – Jun 2024',
+        bullets: [
+          'Sustentação e disponibilidade de aplicações em nuvem, atuando na configuração de ambientes, deploys e estabilidade dos serviços.',
+          'Gestão de fluxo Git, controle de branches, revisões e integração entre ambientes de desenvolvimento e produção.',
+          'Coordenação e mentoria técnica de 2 novos integrantes em nuvem, configurações de infraestrutura e boas práticas de DevOps.'
+        ]
+      },
+      {
         role: 'Desenvolvedor de Software & Database Engineer',
         company: 'Cod.ERP Tecnologia LTDA',
         location: 'Recife, Brasil',
@@ -133,6 +144,17 @@ export const DEFAULT_RESUMES = [
           'Plan and execute enterprise data migrations via Oracle Data Pump (expdp/impdp) with REMAP_SCHEMA, compression, and parallelism.',
           'Manage Linux servers (Ubuntu, Oracle Linux, RHEL) and operational automation in Bash and Python, reducing manual tasks by over 50%.',
           'Conduct Performance Tuning via AWR/ADDM/ASH, Execution Plans, index rebuilds, and lock contention elimination.'
+        ]
+      },
+      {
+        role: 'DevOps Intern',
+        company: 'VANACI',
+        location: 'Portugal (Remote)',
+        period: 'Jan 2024 – Jun 2024',
+        bullets: [
+          'Maintained cloud application availability, environment configurations, and production deployments.',
+          'Managed Git workflows, branch governance, and release coordination across dev/staging/production environments.',
+          'Coordinated and mentored 2 junior interns on cloud fundamentals, infrastructure configuration, and DevOps best practices.'
         ]
       },
       {
