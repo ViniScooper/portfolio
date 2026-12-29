@@ -205,12 +205,12 @@ const EXPERIENCE = [
         bulletsPt: [
             'Sustentação e disponibilidade de aplicações em nuvem, atuando na configuração de ambientes, deploys e estabilidade dos serviços em produção.',
             'Gestão de fluxo Git, controle de branches, revisões e integração contínua entre ambientes (dev, homologação e produção).',
-            'Coordenação e mentoria técnica de 2 novos integrantes em fundamentos de Cloud, configurações de infraestrutura e boas práticas de DevOps.'
+            'Coordenação de equipe de 3 integrantes e mentoria técnica em fundamentos de Cloud, configurações de infraestrutura e boas práticas de DevOps.'
         ],
         bulletsEn: [
             'Maintained cloud application availability, environment configurations, and production deployments.',
             'Managed Git workflows, branch governance, code reviews, and release coordination across environments.',
-            'Coordinated and mentored 2 junior interns on cloud fundamentals, infrastructure configuration, and DevOps best practices.'
+            'Coordinated a team of 3 members and mentored junior teammates on cloud fundamentals, infrastructure configuration, and DevOps best practices.'
         ]
     },
     {

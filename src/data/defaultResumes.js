@@ -52,7 +52,7 @@ export const DEFAULT_RESUMES = [
         bullets: [
           'Sustentação e disponibilidade de aplicações em nuvem, atuando na configuração de ambientes, deploys e estabilidade dos serviços.',
           'Gestão de fluxo Git, controle de branches, revisões e integração entre ambientes de desenvolvimento e produção.',
-          'Coordenação e mentoria técnica de 2 novos integrantes em nuvem, configurações de infraestrutura e boas práticas de DevOps.'
+          'Coordenação de equipe de 3 integrantes e mentoria técnica em nuvem, configurações de infraestrutura e boas práticas de DevOps.'
         ]
       },
       {
@@ -154,7 +154,7 @@ export const DEFAULT_RESUMES = [
         bullets: [
           'Maintained cloud application availability, environment configurations, and production deployments.',
           'Managed Git workflows, branch governance, and release coordination across dev/staging/production environments.',
-          'Coordinated and mentored 2 junior interns on cloud fundamentals, infrastructure configuration, and DevOps best practices.'
+          'Coordinated a team of 3 members and mentored junior teammates on cloud fundamentals, infrastructure configuration, and DevOps best practices.'
         ]
       },
       {
