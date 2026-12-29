@@ -47,6 +47,18 @@ const FLAGSHIP = {
 
 const SECONDARY_PROJECTS = [
     {
+        id: 16,
+        title: 'LEGALHUB — Legal Operations SaaS',
+        badgePt: 'Em produção · 12 módulos',
+        badgeEn: 'Live in production · 12 modules',
+        descPt: 'Plataforma SaaS jurídica completa (12 módulos: Processos, CRM, GED/DocCollect, Prazos, Financeiro, Cálculos, Legal AI e Analytics) com RBAC, aprovação admin, Oracle ATP (13 tabelas LGH_*) e OCI Object Storage.',
+        descEn: 'Full Legal Operations SaaS platform (12 modules: Cases, CRM, DMS/DocCollect, Deadlines, Finance, Legal Calculations, Legal AI & Analytics) with RBAC, admin approval workflow, Oracle ATP (13 LGH_* tables) and OCI Object Storage.',
+        image: '/projects/legalhub_landing.png',
+        stack: ['React 19', 'Node.js', 'Oracle ATP', 'OCI Bucket'],
+        demoUrl: 'https://legalhub-phi.vercel.app/',
+        githubUrl: 'https://github.com/ViniScooper/LEGALHUB'
+    },
+    {
         id: 14,
         title: 'Lottus Crochê — E-commerce Cloud',
         badgePt: 'Em produção · Cliente ativo',

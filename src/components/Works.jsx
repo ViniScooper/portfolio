@@ -27,6 +27,17 @@ const featuredHeroProject = {
 
 const otherProjects = [
     {
+        id: 16,
+        title: "LEGALHUB — Legal Operations SaaS",
+        category: "LEGALTECH SAAS / ORACLE ATP / OCI BUCKET",
+        image: "/projects/legalhub_landing.png",
+        descPt: "Plataforma SaaS jurídica completa (12 módulos: Processos, CRM, GED/DocCollect, Prazos, Financeiro, Cálculos, Legal AI e Analytics) com RBAC, aprovação admin, Oracle ATP (13 tabelas LGH_*) e OCI Object Storage.",
+        descEn: "Full Legal Operations SaaS platform (12 modules: Cases, CRM, DMS/DocCollect, Deadlines, Finance, Legal Calculations, Legal AI & Analytics) with RBAC, admin approval workflow, Oracle ATP (13 LGH_* tables) and OCI Object Storage.",
+        stack: ["React 19", "Node.js", "Oracle ATP", "OCI Object Storage", "RBAC", "Cloudflare Tunnels"],
+        demoUrl: "https://legalhub-phi.vercel.app/",
+        githubUrl: "https://github.com/ViniScooper/LEGALHUB"
+    },
+    {
         id: 14,
         title: "Lottus Crochê — E-commerce & Migração Oracle ATP + OCI Bucket",
         category: "E-COMMERCE / ORACLE ATP / OCI BUCKET",

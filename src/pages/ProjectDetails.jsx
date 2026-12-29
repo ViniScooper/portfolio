@@ -293,6 +293,24 @@ Para garantir alta disponibilidade e um fluxo de CI/CD moderno, a arquitetura fo
             link: "https://github.com/ViniScooper/plataforma_ingles",
             liveLink: "https://plataforma-ingles-nine.vercel.app/"
         },
+        16: {
+            title: "LEGALHUB — Plataforma SaaS de Operações Jurídicas (12 Módulos)",
+            category: "LEGALTECH SAAS / ORACLE ATP / OCI BUCKET",
+            desc: `Plataforma SaaS jurídica completa e multi-escritório reunindo 12 módulos integrados em um único workspace (Dashboard, Processos CNJ/Kanban, CRM de Clientes, Prazos D-0/D-2/D-5, Documentos GED + DocCollect, Financeiro, Cálculos Jurídicos, Equipe RBAC, Legal AI, Jurisprudência, Automações e Analytics).
+
+GOVERNANÇA & ARQUITETURA MULTI-ESCRITÓRIO:
+• Fluxo de Aprovação Admin: Nenhum escritório entra sem validação manual — solicitações ficam em fila (LGH_REGISTRATION_REQUESTS) e apenas o Platform Admin pode aprovar, recusar, definir plano ou criar novos escritórios diretamente.
+• RBAC Granular: Perfis separados de Sócio, Advogado(a) e Estagiário(a) com bloqueio de acesso e escrita no módulo financeiro e painel de administração.
+• Portal Público DocCollect: Envio seguro de documentos pelo cliente via link único sem login, salvo diretamente no bucket OCI legalhub-docs (sa-saopaulo-1).
+
+INFRAESTRUTURA CLOUD & PERFORMANCE:
+• 13 Tabelas Isoladas no Oracle ATP (LGH_*): Backend Node.js/Express leve via ORDS REST API rodando em Oracle Cloud VM (systemd + Cloudflare Tunnel HTTPS) e frontend React 19 + Vite com React.lazy (code splitting de 13 módulos, tema Claro/Escuro e zero emojis).`,
+            year: "2026",
+            client: "LEGALHUB SaaS",
+            stack: ["React 19", "Vite", "Node.js", "Express", "Oracle ATP", "ORDS REST", "OCI Object Storage", "Cloudflare Tunnels", "RBAC"],
+            link: "https://github.com/ViniScooper/LEGALHUB",
+            liveLink: "https://legalhub-phi.vercel.app/"
+        },
     },
     en: {
         1: {
@@ -582,6 +600,24 @@ To ensure high availability and modern CI/CD flow, the architecture uses Decoupl
             link: "https://github.com/ViniScooper/plataforma_ingles",
             liveLink: "https://plataforma-ingles-nine.vercel.app/"
         },
+        16: {
+            title: "LEGALHUB — Legal Operations SaaS Platform (12 Modules)",
+            category: "LEGALTECH SAAS / ORACLE ATP / OCI BUCKET",
+            desc: `Full multi-tenant Legal Operations SaaS platform unifying 12 integrated modules in a single workspace (Dashboard, CNJ/Kanban Cases, Client CRM, D-0/D-2/D-5 Deadlines, DMS + DocCollect, Finance, Legal Calculations, RBAC Team, Legal AI, Jurisprudence, Automations & Analytics).
+
+MULTI-TENANT GOVERNANCE & SECURITY:
+• Platform Admin Approval Workflow: New law firm signups are queued for manual review (LGH_REGISTRATION_REQUESTS) — only the Platform Admin can approve, reject, assign plans, or provision new firms directly.
+• Granular RBAC: Separate Partner, Lawyer, and Intern roles with server-side guards protecting financial records and platform administration.
+• Public DocCollect Portal: Clients upload case files through a tokenized no-login link directly into the OCI legalhub-docs Object Storage bucket (sa-saopaulo-1).
+
+CLOUD ARCHITECTURE & PERFORMANCE:
+• 13 Isolated Oracle ATP Tables (LGH_*): Lightweight Node.js/Express API powered by ORDS REST running on Oracle Cloud VM (systemd + Cloudflare Tunnel HTTPS) with a React 19 + Vite code-split frontend (Light/Dark theme, custom SVG icon system).`,
+            year: "2026",
+            client: "LEGALHUB SaaS",
+            stack: ["React 19", "Vite", "Node.js", "Express", "Oracle ATP", "ORDS REST", "OCI Object Storage", "Cloudflare Tunnels", "RBAC"],
+            link: "https://github.com/ViniScooper/LEGALHUB",
+            liveLink: "https://legalhub-phi.vercel.app/"
+        },
     }
 };
 
@@ -596,7 +632,8 @@ const images = {
     "12": "/projects/boteco_live.png",
     "13": "/projects/furdunco_live.png",
     "14": "https://objectstorage.sa-saopaulo-1.oraclecloud.com/n/gr88wz9mdro0/b/lottus-fotos/o/1797867546190-332711.webp",
-    "15": "/projects/wiseenglish_preview.svg"
+    "15": "/projects/wiseenglish_preview.svg",
+    "16": "/projects/legalhub_landing.png"
 };
 
 const ProjectDetails = () => {
@@ -657,6 +694,12 @@ const ProjectDetails = () => {
         ],
         '15': [
             "/projects/wiseenglish_preview.svg"
+        ],
+        '16': [
+            "/projects/legalhub_landing.png",
+            "/projects/legalhub_dashboard.png",
+            "/projects/legalhub_processos.png",
+            "/projects/legalhub_analytics.png"
         ]
     };
 
